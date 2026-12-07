@@ -1,0 +1,2676 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Congratulazioni Dottoressa! 🎓✨</title>
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Space Mono (per stile biglietto aereo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            qatar: '#5C0632',
+            qatarDark: '#3F0322',
+            qatarLight: '#7D0B45',
+            gradGold: '#D4AF37',
+            gradGoldSoft: '#F3E5AB',
+            gradCream: '#FDFBF7',
+            gradNavy: '#1B2A4A',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Stili globali e ottimizzazioni mobile */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FDFBF7;
+      color: #1B2A4A;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Canvas per i coriandoli sempre in primo piano senza bloccare i tocchi */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Animazione dondolio festoni in alto */
+    @keyframes sway {
+      0%, 100% { transform: rotate(-1.2deg) translateY(0px); }
+      50% { transform: rotate(1.2deg) translateY(3px); }
+    }
+    .bunting-sway {
+      transform-origin: top center;
+      animation: sway 4.8s ease-in-out infinite;
+    }
+
+    /* Animazione fluttuante per tocco e corona */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.02); }
+    }
+    .laurel-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Rimbalzo morbido per invito allo scroll */
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); opacity: 0.75; }
+      50% { transform: translateY(8px); opacity: 1; }
+    }
+    .scroll-bounce {
+      animation: bounceSoft 2s ease-in-out infinite;
+    }
+
+    /* Entrata fluida delle card celebrative durante lo scroll */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(34px) scale(0.97);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Transizioni per tutti i pop-up modali */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      transform: translateY(26px) scale(0.95);
+      opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.32s ease;
+    }
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Intagli laterali realistici stile matrice carta d'imbarco */
+    .boarding-divider {
+      position: relative;
+    }
+    .boarding-divider::before,
+    .boarding-divider::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background-color: #111827;
+      border-radius: 9999px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .boarding-divider::before { left: -11px; }
+    .boarding-divider::after { right: -11px; }
+
+    /* =========================================================
+       STILI E ANIMAZIONI RUOTA DELLA FORTUNA
+       ========================================================= */
+    @keyframes popScale {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+    .spins-pop {
+      animation: popScale 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes alarmShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-8px) rotate(-1deg); }
+      30% { transform: translateX(8px) rotate(1deg); }
+      45% { transform: translateX(-6px); }
+      60% { transform: translateX(6px); }
+      75% { transform: translateX(-3px); }
+    }
+    .alarm-shake {
+      animation: alarmShake 0.55s ease-in-out;
+    }
+
+    /* Puntatore / piolo a ore 12 che oscilla ai passaggi dei pioli */
+    #wheel-pointer-svg {
+      transform-origin: 50% 18%;
+      transition: transform 0.07s ease-out;
+    }
+    #wheel-pointer-svg.tick-kick {
+      transform: rotate(-22deg);
+    }
+
+    /* =========================================================
+       EFFETTO CSS 3D CARD FLIP PER LE 4 CARTE SEGRETE
+       ========================================================= */
+    .perspective-1000 {
+      perspective: 1100px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+      overflow: hidden;
+    }
+    .flip-card-revealed {
+      transform: rotateY(180deg);
+    }
+
+    /* Pulsazione dorata per la carta scelta dalla Dottoressa */
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 3px #D4AF37, 0 14px 28px rgba(92, 6, 50, 0.25); }
+      50% { box-shadow: 0 0 0 6px #F3E5AB, 0 18px 36px rgba(212, 175, 55, 0.5); }
+    }
+    .chosen-card-glow {
+      animation: glowPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Evidenziazione per la 1ª scelta bloccata (ancora coperta) e per le 2 opzioni di cambio */
+    @keyframes firstPickRing {
+      0%, 100% { box-shadow: 0 0 0 3px #D4AF37, 0 10px 24px rgba(212, 175, 55, 0.35); }
+      50% { box-shadow: 0 0 0 5px #F3E5AB, 0 14px 30px rgba(212, 175, 55, 0.55); }
+    }
+    .locked-first-pick {
+      animation: firstPickRing 1.8s ease-in-out infinite;
+    }
+
+    @keyframes switchOptionRing {
+      0%, 100% { box-shadow: 0 0 0 2px #10B981, 0 10px 24px rgba(16, 185, 129, 0.28); }
+      50% { box-shadow: 0 0 0 4px #6EE7B7, 0 14px 28px rgba(16, 185, 129, 0.48); }
+    }
+    .switch-candidate-glow {
+      animation: switchOptionRing 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-qatar/20 selection:text-qatar">
+
+  <!-- Canvas globale per pioggia ed esplosioni di coriandoli -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- =========================================================
+       FESTONI ANIMATI ELEGANTI IN ALTO (SVG)
+       ========================================================= -->
+  <div class="fixed top-0 left-0 w-full z-30 pointer-events-none overflow-hidden">
+    <svg viewBox="0 0 440 76" class="w-full max-w-3xl mx-auto h-auto bunting-sway drop-shadow-sm" preserveAspectRatio="none">
+      <!-- Filo dorato curvo -->
+      <path d="M -10 6 Q 110 44 220 18 T 450 8" fill="none" stroke="#D4AF37" stroke-width="2.5" />
+      <!-- Bandierine bordeaux, oro e blu notte -->
+      <polygon points="14,13 48,22 25,54" fill="#5C0632" />
+      <polygon points="56,23 90,29 70,61" fill="#D4AF37" />
+      <polygon points="98,29 132,31 115,63" fill="#1B2A4A" />
+      <polygon points="140,30 174,26 160,59" fill="#5C0632" />
+      <polygon points="182,25 216,19 204,53" fill="#D4AF37" />
+      <polygon points="224,18 258,24 238,56" fill="#1B2A4A" />
+      <polygon points="266,25 300,29 282,61" fill="#5C0632" />
+      <polygon points="308,29 342,28 326,60" fill="#D4AF37" />
+      <polygon points="350,26 384,20 370,53" fill="#1B2A4A" />
+      <polygon points="392,18 426,11 412,45" fill="#5C0632" />
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       1. PAGINA PRINCIPALE (CELEBRAZIONE LAUREA MOBILE-FIRST)
+       ========================================================= -->
+  <main class="relative z-10 max-w-md md:max-w-lg mx-auto px-5 pb-24">
+
+    <!-- HERO SECTION -->
+    <section class="min-h-[92vh] flex flex-col items-center justify-center text-center pt-16 pb-8">
+
+      <!-- Badge superiore -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-qatar/10 border border-qatar/20 text-qatar text-xs font-bold tracking-widest uppercase mb-6">
+        <span>🎓 Traguardo Raggiunto ✨</span>
+      </div>
+
+      <!-- Corona d'Alloro + Tocco di Laurea Animato (SVG) -->
+      <div class="laurel-float relative w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center mb-6">
+        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+          <circle cx="100" cy="100" r="82" fill="#F3E5AB" opacity="0.35" />
+          <circle cx="100" cy="100" r="74" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 4" />
+
+          <!-- Ramo sinistro alloro -->
+          <g fill="#5C0632" stroke="#3F0322" stroke-width="0.6">
+            <path d="M 96 164 C 55 152, 34 118, 42 74 C 46 54, 58 40, 72 32" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="76" cy="154" rx="11" ry="5.5" transform="rotate(-25 76 154)"/>
+            <ellipse cx="56" cy="138" rx="11" ry="5.5" transform="rotate(-48 56 138)"/>
+            <ellipse cx="43" cy="116" rx="11" ry="5.5" transform="rotate(-70 43 116)"/>
+            <ellipse cx="38" cy="92" rx="11" ry="5.5" transform="rotate(-88 38 92)"/>
+            <ellipse cx="44" cy="68" rx="11" ry="5.5" transform="rotate(-110 44 68)"/>
+            <ellipse cx="58" cy="48" rx="10" ry="5" transform="rotate(-132 58 48)"/>
+          </g>
+
+          <!-- Ramo destro alloro -->
+          <g fill="#5C0632" stroke="#3F0322" stroke-width="0.6">
+            <path d="M 104 164 C 145 152, 166 118, 158 74 C 154 54, 142 40, 128 32" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="124" cy="154" rx="11" ry="5.5" transform="rotate(25 124 154)"/>
+            <ellipse cx="144" cy="138" rx="11" ry="5.5" transform="rotate(48 144 138)"/>
+            <ellipse cx="157" cy="116" rx="11" ry="5.5" transform="rotate(70 157 116)"/>
+            <ellipse cx="162" cy="92" rx="11" ry="5.5" transform="rotate(88 162 92)"/>
+            <ellipse cx="156" cy="68" rx="11" ry="5.5" transform="rotate(110 156 68)"/>
+            <ellipse cx="142" cy="48" rx="10" ry="5" transform="rotate(132 142 48)"/>
+          </g>
+
+          <!-- Fiocco dorato -->
+          <path d="M 90 162 L 100 172 L 110 162 L 100 156 Z" fill="#D4AF37"/>
+
+          <!-- Tocco centrale -->
+          <g transform="translate(100, 96)">
+            <path d="M -28 4 L -28 20 C -28 28, 28 28, 28 20 L 28 4 Z" fill="#1B2A4A"/>
+            <polygon points="0,-24 46,-2 0,18 -46,-2" fill="#1B2A4A" stroke="#D4AF37" stroke-width="2"/>
+            <circle cx="0" cy="-2" r="4" fill="#D4AF37"/>
+            <path d="M 0 -2 Q 24 0 34 18" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="34" cy="21" r="4.5" fill="#5C0632"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Titolo con Nome popolato via JS -->
+      <h1 class="font-serif text-4xl sm:text-5xl font-extrabold text-gradNavy leading-tight mb-4">
+        Congratulazioni<br>
+        <span class="text-qatar italic">Dottoressa <span class="js-graduate-name">Elisabetta</span>!</span>
+      </h1>
+
+      <p class="text-base text-gradNavy/80 leading-relaxed max-w-sm mx-auto mb-8">
+        Un percorso straordinario coronato da questo grande traguardo che hai meritato. Oggi celebriamo ogni singolo passo che ti ha portata fino a qui!
+      </p>
+
+      <!-- Bottone coriandoli interattivi -->
+      <button id="extra-confetti-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-qatar hover:bg-qatarDark active:scale-95 text-white font-semibold text-sm shadow-lg shadow-qatar/25 transition-all cursor-pointer mb-12">
+        <span>🎉</span>
+        <span>Festeggia con i coriandoli!</span>
+      </button>
+
+      <!-- Invito a scorrere verso il basso -->
+      <a href="#percorso" class="scroll-bounce flex flex-col items-center gap-2 text-gradNavy/75 hover:text-qatar transition-colors px-4">
+        <span class="text-xs sm:text-sm font-semibold tracking-wide">
+          Scorri per ripercorrere il traguardo... fino alla sorpresa finale ↓
+        </span>
+      </a>
+    </section>
+
+    <!-- SEQUENZA DI 4 CARD CELEBRATIVE ALLO SCROLL -->
+    <section id="percorso" class="space-y-8 pt-4">
+
+      <!-- Card 1: Le notti sui libri -->
+      <article class="reveal-card bg-white rounded-3xl p-6 shadow-md border border-gradGold/25">
+        <div class="w-12 h-12 rounded-2xl bg-qatar/10 flex items-center justify-center text-2xl mb-4">
+          🌙
+        </div>
+        <h2 class="font-serif text-2xl font-bold text-gradNavy mb-2">
+          Tre intensi anni di imprecazioni
+        </h2>
+        <p class="text-sm text-gradNavy/75 leading-relaxed">
+          Le tazze di tisane al finocchio, gli evidenziatori consumati, i riassunti infiniti e la costanza anche nei giorni più stanchi. Ogni pagina studiata ti ha resa la professionista che sei oggi.
+        </p>
+      </article>
+
+      <!-- Card 2: Gli esami superati -->
+      <article class="reveal-card bg-gradNavy text-white rounded-3xl p-6 shadow-lg relative overflow-hidden">
+        <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-gradGold/15 blur-xl"></div>
+        <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-2xl mb-4">
+          🏛️
+        </div>
+        <h2 class="font-serif text-2xl font-bold text-gradGoldSoft mb-2">
+          Ogni esame conquistato
+        </h2>
+        <p class="text-sm text-white/85 leading-relaxed mb-4">
+          Uno dopo l'altro hai abbattuto ogni ostacolo, trasformando l'ansia della vigilia in soddisfazione pura. Il libretto adesso è ufficialmente chiuso!
+        </p>
+        <div class="grid grid-cols-3 gap-2.5 text-center pt-1">
+          <div class="bg-white/10 rounded-2xl p-2.5">
+            <div class="font-serif text-xl font-extrabold text-gradGold">100%</div>
+            <div class="text-[11px] text-white/80">Tenacia</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-2.5">
+            <div class="font-serif text-xl font-extrabold text-gradGold">0</div>
+            <div class="text-[11px] text-white/80">Esami rimasti</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-2.5">
+            <div class="font-serif text-xl font-extrabold text-gradGold">∞</div>
+            <div class="text-[11px] text-white/80">Nervi saltati</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: La discussione della tesi -->
+      <article class="reveal-card bg-white rounded-3xl p-6 shadow-md border border-gradGold/25">
+        <div class="w-12 h-12 rounded-2xl bg-gradGold/20 flex items-center justify-center text-2xl mb-4">
+          🎓
+        </div>
+        <h2 class="font-serif text-2xl font-bold text-gradNavy mb-2">
+          La discussione della tesi
+        </h2>
+        <p class="text-sm text-gradNavy/75 leading-relaxed">
+          L'ultimo grande passo, la proclamazione, la corona d'alloro e gli applausi di chi ti vuole bene. Da oggi possiamo dirlo forte: <strong>Congratulazioni Dottoressa <span class="js-graduate-name">Elisabetta</span>!</strong>
+        </p>
+      </article>
+
+      <!-- Card 4: L'inizio di una nuova avventura -->
+      <article class="reveal-card bg-gradient-to-br from-qatar to-qatarDark text-white rounded-3xl p-6 shadow-lg">
+        <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl mb-4">
+          🌍
+        </div>
+        <h2 class="font-serif text-2xl font-bold mb-2">
+          L'inizio di una nuova avventura
+        </h2>
+        <p class="text-sm text-white/90 leading-relaxed">
+          Adesso è tempo di chiudere i libri e aprire un libretto un po' più piccolo. Continua a scorrere ancora un istante: c'è qualcosa di molto speciale pronto per te...
+        </p>
+      </article>
+
+    </section>
+
+    <!-- TRIGGER DI FINE PAGINA + PULSANTE DI RIAPERTURA -->
+    <section id="surprise-trigger" class="mt-14 pt-8 pb-6 text-center">
+      <div class="reveal-card bg-white rounded-3xl p-7 border-2 border-dashed border-gradGold shadow-sm">
+        <div class="text-4xl mb-3">✈️✨</div>
+        <h3 class="font-serif text-2xl font-bold text-gradNavy mb-2">
+          Pronta per il regalo, Dottoressa?
+        </h3>
+        <p class="text-sm text-gradNavy/70 mb-6">
+          Se hai chiuso la finestra della sorpresa o vuoi rivedere il tuo regalo di laurea, premi il pulsante qui sotto.
+        </p>
+        <button id="reopen-surprise-btn"
+                type="button"
+                class="w-full py-4 px-6 rounded-2xl bg-qatar hover:bg-qatarDark active:scale-95 text-white font-bold text-base shadow-lg shadow-qatar/25 transition-all cursor-pointer">
+          Apri la tua sorpresa 🎁
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       2. PRIMO POP-UP: CARTA D'IMBARCO QATAR AIRWAYS
+       (NESSUN TITOLO "HAI VINTO UN VIAGGIO" IN ALTO)
+       ========================================================= -->
+  <div id="modal-boarding-pass"
+       class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/80 backdrop-blur-sm"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Carta d'imbarco Qatar Airways">
+
+    <div class="modal-card relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl">
+
+      <!-- Card Boarding Pass realistica Qatar Airways -->
+      <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gradGold/40">
+
+        <!-- Intestazione ufficiale Bordeaux/Granata Qatar Airways (#5C0632) -->
+        <div class="bg-qatar text-white px-5 py-4 flex items-center justify-between relative">
+          <div class="flex items-center gap-2.5">
+            <!-- Icona stilizzata coda/aereo oro tenue -->
+            <div class="w-9 h-9 rounded-full bg-white/10 border border-gradGoldSoft/40 flex items-center justify-center">
+              <svg class="w-5 h-5 text-gradGoldSoft" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-serif tracking-widest text-base sm:text-lg font-bold text-white leading-none">
+                PONTICINO EXPRESS
+              </div>
+              <div class="text-[10px] uppercase tracking-[0.22em] text-gradGoldSoft/90 mt-1 font-semibold">
+                Boarding Pass • First Class
+              </div>
+            </div>
+          </div>
+
+          <!-- Pulsante chiusura discreto integrato nell'header -->
+          <button id="close-boarding-btn"
+                  type="button"
+                  aria-label="Chiudi carta d'imbarco"
+                  class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold transition-colors cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <!-- Striscia sottile oro tenue -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-gradGold via-gradGoldSoft to-gradGold"></div>
+
+        <!-- Corpo principale del biglietto -->
+        <div class="p-5 sm:p-6 bg-white">
+
+          <!-- Passeggero -->
+          <div class="flex items-start justify-between gap-3 pb-4 border-b border-gray-100">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                Passeggero / Passenger
+              </div>
+              <div class="font-sans text-lg font-extrabold text-gradNavy mt-0.5">
+                Dott.ssa <span class="js-graduate-name">Elisabetta</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                Volo / Flight
+              </div>
+              <div class="font-mono text-sm font-bold text-qatar mt-0.5">
+                LAU-110L
+              </div>
+            </div>
+          </div>
+
+          <!-- Rotta: Da / From: ?  --->
+          <div class="py-5 flex items-center justify-between">
+            <div class="text-left">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">
+                Da / From
+              </div>
+              <div class="font-mono text-4xl font-bold text-qatar leading-none">
+                ?
+              </div>
+            </div>
+
+            <!-- Grafica rotta aerea centrale -->
+            <div class="flex-1 px-4 flex flex-col items-center">
+              <div class="w-full flex items-center gap-1.5">
+                <span class="h-2 w-2 rounded-full bg-qatar"></span>
+                <div class="flex-1 border-t-2 border-dashed border-gradGold"></div>
+                <svg class="w-6 h-6 text-qatar transform rotate-90" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+                <div class="flex-1 border-t-2 border-dashed border-gradGold"></div>
+                <span class="h-2 w-2 rounded-full bg-gradGold"></span>
+              </div>
+              <span class="text-[10px] uppercase tracking-widest text-qatar/70 font-bold mt-1.5">
+                Secret Route
+              </span>
+            </div>
+
+            <div class="text-right">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">
+                A / TO
+              </div>
+              <div id="bp-to-code" class="font-mono text-3xl sm:text-4xl font-bold text-qatar leading-none">
+                ???
+              </div>
+            </div>
+          </div>
+
+          <!-- Griglia dettagli: Data (☀️), Posto (Accanto a me / Grazie), Classe (First Class / Forse, vediamo se c'è budget) -->
+          <div class="grid grid-cols-3 gap-2 bg-gradCream rounded-2xl p-3.5 border border-gradGold/30">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                Data / Date
+              </div>
+              <div class="text-2xl leading-tight mt-1" aria-label="Estate">
+                ☀️
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                Posto / Seat
+              </div>
+              <div class="text-sm font-extrabold text-gradNavy mt-1 leading-tight">
+                Accanto a me
+              </div>
+              <div class="text-[10px] text-gray-500 font-medium">
+                Grazie
+              </div>
+            </div>
+
+            <div class="text-right">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                Classe / Class
+              </div>
+              <div class="text-xs font-extrabold text-qatar mt-1 leading-tight">
+                First Class
+              </div>
+              <div class="text-[10px] text-gray-500 font-medium">
+                Forse, vediamo se c'è budget
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linea tratteggiata stile matrice/talloncino con intagli laterali -->
+        <div class="boarding-divider py-1 bg-white">
+          <div class="border-t-2 border-dashed border-gray-300 mx-4"></div>
+        </div>
+
+        <!-- Talloncino inferiore: Codice a barre decorativo + Bottone "Accetto il regalo!" -->
+        <div class="px-5 pt-3 pb-5 sm:px-6 bg-gray-50/70">
+          <!-- Barcode SVG realistico -->
+          <div class="flex flex-col items-center mb-4">
+            <svg class="w-full max-w-[270px] h-11 text-gradNavy" viewBox="0 0 260 44" fill="currentColor" aria-hidden="true">
+              <rect x="4" y="2" width="3" height="40"/><rect x="10" y="2" width="1.5" height="40"/><rect x="15" y="2" width="4" height="40"/>
+              <rect x="23" y="2" width="2" height="40"/><rect x="28" y="2" width="1.5" height="40"/><rect x="33" y="2" width="5" height="40"/>
+              <rect x="42" y="2" width="2" height="40"/><rect x="47" y="2" width="3" height="40"/><rect x="54" y="2" width="1.5" height="40"/>
+              <rect x="59" y="2" width="4" height="40"/><rect x="67" y="2" width="2" height="40"/><rect x="73" y="2" width="3.5" height="40"/>
+              <rect x="80" y="2" width="1.5" height="40"/><rect x="85" y="2" width="5" height="40"/><rect x="94" y="2" width="2" height="40"/>
+              <rect x="100" y="2" width="3" height="40"/><rect x="106" y="2" width="1.5" height="40"/><rect x="111" y="2" width="4.5" height="40"/>
+              <rect x="119" y="2" width="2" height="40"/><rect x="125" y="2" width="3" height="40"/><rect x="132" y="2" width="1.5" height="40"/>
+              <rect x="137" y="2" width="5" height="40"/><rect x="146" y="2" width="2" height="40"/><rect x="151" y="2" width="3.5" height="40"/>
+              <rect x="158" y="2" width="1.5" height="40"/><rect x="163" y="2" width="4" height="40"/><rect x="171" y="2" width="2.5" height="40"/>
+              <rect x="177" y="2" width="1.5" height="40"/><rect x="182" y="2" width="5" height="40"/><rect x="191" y="2" width="2" height="40"/>
+              <rect x="197" y="2" width="3" height="40"/><rect x="204" y="2" width="1.5" height="40"/><rect x="209" y="2" width="4" height="40"/>
+              <rect x="217" y="2" width="2" height="40"/><rect x="223" y="2" width="4.5" height="40"/><rect x="231" y="2" width="1.5" height="40"/>
+              <rect x="236" y="2" width="3" height="40"/><rect x="243" y="2" width="2" height="40"/><rect x="249" y="2" width="4" height="40"/>
+              <rect x="255" y="2" width="1.5" height="40"/>
+            </svg>
+            <span class="font-mono text-[10px] tracking-[0.28em] text-gray-400 mt-1">
+              QTR • GRAD • 110L • VIP
+            </span>
+          </div>
+
+          <!-- Pulsante principale: Accetto il regalo! -->
+          <button id="accept-gift-btn"
+                  type="button"
+                  class="w-full py-4 px-6 rounded-2xl bg-qatar hover:bg-qatarDark active:scale-[0.98] text-white font-bold text-base shadow-xl shadow-qatar/30 flex items-center justify-center gap-2 transition-all cursor-pointer">
+            <span>Accetto il regalo!</span>
+            <span>✈️</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. SECONDO POP-UP: CONFERMA CON COUNTDOWN 30s E BARRA SUL "NO"
+       ========================================================= -->
+  <div id="modal-confirm"
+       class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/85 backdrop-blur-sm"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="confirm-modal-title">
+
+    <div class="modal-card relative w-full max-w-md bg-gradCream rounded-3xl shadow-2xl border-2 border-gradGold p-6 text-center">
+
+      <!-- STATO A: Domanda di conferma + Countdown 30s -->
+      <div id="confirm-question-view">
+        <!-- Badge timer in tempo reale -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-qatar/10 border border-qatar/25 text-qatar font-mono text-xs font-bold mb-4">
+          <span class="inline-block w-2 h-2 rounded-full bg-qatar animate-ping"></span>
+          <span>Tempo residuo: <strong id="countdown-seconds" class="text-sm">30</strong>s</span>
+        </div>
+
+        <h2 id="confirm-modal-title" class="font-serif text-2xl sm:text-3xl font-extrabold text-gradNavy leading-snug mb-3">
+          Sei assolutamente sicura di voler accettare questo regalo?
+        </h2>
+
+        <p class="text-sm text-gradNavy/75 mb-6">
+          Attenzione Dottoressa <span class="js-graduate-name font-semibold">Elisabetta</span>: la decisione è irrevocabile e il gate sta per chiudere!
+        </p>
+
+        <!-- Scelte: SÌ e NO (con barra di riempimento progressiva sul NO) -->
+        <div class="grid grid-cols-2 gap-3.5 mb-5">
+          <!-- Pulsante SÌ -->
+          <button id="confirm-yes-btn"
+                  type="button"
+                  class="py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-lg shadow-lg shadow-emerald-600/30 transition-all cursor-pointer">
+            SÌ
+          </button>
+
+          <!-- Pulsante NO con barra di riempimento da 0% a 100% in 30s -->
+          <button id="confirm-no-btn"
+                  type="button"
+                  class="relative overflow-hidden py-4 px-5 rounded-2xl bg-gray-800 hover:bg-gray-900 active:scale-95 text-white font-extrabold text-lg shadow-lg border border-gray-700 transition-transform cursor-pointer">
+            <!-- Barra di riempimento sul NO -->
+            <span id="no-btn-fill-bar"
+                  class="absolute inset-y-0 left-0 bg-gradient-to-r from-red-600 to-qatar pointer-events-none"
+                  style="width: 0%;"></span>
+            <!-- Testo NO sempre ben leggibile sopra la barra -->
+            <span class="relative z-10 drop-shadow-sm tracking-wide">
+              NO
+            </span>
+          </button>
+        </div>
+
+        <!-- Reminder / Clausola ufficiale sotto i pulsanti -->
+        <div class="bg-amber-50 border border-amber-300/80 rounded-2xl p-3.5 text-left">
+          <p class="text-[11px] sm:text-xs text-amber-950 leading-relaxed">
+            <strong>⚠️ AVVISO UFFICIALE DI IMBARCO:</strong> Se il regalo non viene accettato entro lo scadere dei 30 secondi (o in caso di selezione su "NO"), il biglietto sarà immediatamente destinato a <strong>persone terze</strong> e si perderà definitivamente ogni diritto a riscattare il regalo.
+          </p>
+        </div>
+      </div>
+
+      <!-- STATO B: Caso limite se preme NO o scadono i 30 secondi -->
+      <div id="confirm-expired-view" class="hidden py-3">
+        <div class="text-5xl mb-3">😱✈️</div>
+        <h3 class="font-serif text-2xl font-extrabold text-qatar mb-2">
+          Ehi! Fermati subito!
+        </h3>
+        <p class="text-sm text-gradNavy/80 leading-relaxed mb-6">
+          Stavi davvero per cedere il tuo regalo a persone terze?! Per fortuna sei la festeggiata: ti concedo un'ultima chance prima che il gate chiuda davvero!
+        </p>
+        <button id="retry-confirm-btn"
+                type="button"
+                class="w-full py-4 px-6 rounded-2xl bg-qatar hover:bg-qatarDark active:scale-95 text-white font-bold text-sm shadow-lg shadow-qatar/25 transition-all cursor-pointer">
+          🔄 Riprova subito e non facciamo scherzi!
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4. TERZO POP-UP: RUOTA DELLA FORTUNA (SENZA NOMI METE)
+       ========================================================= -->
+  <div id="modal-wheel"
+       class="modal-backdrop fixed inset-0 z-50 overflow-y-auto bg-gradNavy/95 backdrop-blur-md"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="wheel-main-title">
+
+    <div class="min-h-full w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex flex-col">
+
+      <!-- Topbar: Biglietto e Chiusura -->
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <button id="view-boarding-from-wheel-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-gradGoldSoft text-xs font-semibold transition-colors cursor-pointer">
+          <span>🎫 Vedi Biglietto</span>
+        </button>
+
+        <button id="close-wheel-modal-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 text-xs font-semibold transition-colors cursor-pointer">
+          <span>✕ Chiudi</span>
+        </button>
+      </div>
+
+      <!-- Corpo Centrale Ruota -->
+      <div class="flex-1 flex flex-col items-center justify-center my-auto py-2">
+
+        <!-- Intestazione Ruota -->
+        <div class="text-center max-w-lg mx-auto mb-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gradGold/20 border border-gradGold/40 text-gradGoldSoft text-[11px] font-bold uppercase tracking-widest mb-2.5">
+            ✨ Check-in Confermato • Dott.ssa <span class="js-graduate-name">Elisabetta</span> ✨
+          </span>
+          <h2 id="wheel-main-title" class="font-serif text-2xl sm:text-4xl font-extrabold text-white leading-tight mb-1.5">
+            La Ruota della Fortuna!
+          </h2>
+          <p id="wheel-subtitle-text" class="text-xs sm:text-sm text-white/75 leading-relaxed">
+            Gira la ruota per sfidare la sorte tra bonus di laurea, imprevisti di volo e carte misteriose!
+          </p>
+        </div>
+
+        <!-- Contatore Lanci Rimasti + Barra Mini-Badge Eventi Sbloccati -->
+        <div class="flex flex-col items-center gap-2.5 mb-5 w-full max-w-md">
+          <div id="spins-counter-pill"
+               class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-gradient-to-r from-qatar to-qatarDark border-2 border-gradGold shadow-lg">
+            <span class="text-base">🎟️</span>
+            <span id="spins-label-text" class="text-xs sm:text-sm font-bold text-gradGoldSoft tracking-wide uppercase">
+              Lanci rimasti:
+            </span>
+            <span id="spins-count-value" class="font-mono text-lg sm:text-xl font-extrabold text-white bg-white/15 px-2.5 py-0.5 rounded-full">
+              2
+            </span>
+          </div>
+
+          <!-- Mini-badge degli spicchi già usciti -->
+          <div id="unlocked-events-bar" class="flex flex-wrap items-center justify-center gap-1.5 min-h-[24px]">
+            <!-- Popolato dinamicamente ad ogni lancio -->
+          </div>
+        </div>
+
+        <!-- PALCO RUOTA ISOLATO (isolate z-10) PER IMPEDIRE QUALSIASI SOVRAPPOSIZIONE DEL PIOLO -->
+        <div class="relative isolate z-10 flex items-center justify-center mb-6 select-none">
+
+          <!-- Piolo / Puntatore Dorato a Ore 12 (nascosto automaticamente all'apertura del pop-up risultato) -->
+          <div id="wheel-pointer-wrapper"
+               class="absolute -top-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none transition-opacity duration-150 opacity-100">
+            <svg id="wheel-pointer-svg" width="46" height="54" viewBox="0 0 46 54" fill="none" class="drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)]">
+              <path d="M23 52L5 16C3.5 13 5.7 9.5 9 9.5H37C40.3 9.5 42.5 13 41 16L23 52Z"
+                    fill="#D4AF37" stroke="#FDFBF7" stroke-width="2.5"/>
+              <circle cx="23" cy="15" r="5" fill="#5C0632" stroke="#F3E5AB" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <!-- Alone luminoso dietro la ruota -->
+          <div class="absolute inset-2 rounded-full bg-gradGold/20 blur-2xl pointer-events-none -z-10"></div>
+
+          <!-- Canvas Ruota ad Alta Definizione -->
+          <div id="wheel-canvas-box" class="relative z-10 w-[308px] h-[308px] sm:w-[376px] sm:h-[376px] flex items-center justify-center">
+            <canvas id="fortune-wheel-canvas" class="w-full h-full block rounded-full shadow-2xl"></canvas>
+
+            <!-- Mozzo Centrale con Tocco di Laurea -->
+            <button id="wheel-center-hub"
+                    type="button"
+                    aria-label="Gira la ruota"
+                    class="absolute z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-gradCream via-gradGoldSoft to-gradGold border-4 border-qatar shadow-[0_6px_18px_rgba(0,0,0,0.5)] flex items-center justify-center text-2xl sm:text-3xl active:scale-95 transition-all duration-150 opacity-100 cursor-pointer">
+              🎓
+            </button>
+          </div>
+        </div>
+
+        <!-- Pulsante Principale per Girare la Ruota + Ritorno alle 4 Carte (visibile in modalità libera) -->
+        <div class="w-full max-w-xs sm:max-w-sm text-center space-y-3">
+          <button id="spin-wheel-btn"
+                  type="button"
+                  class="w-full py-4 px-7 rounded-2xl bg-gradient-to-r from-gradGold via-amber-400 to-gradGold hover:brightness-105 active:scale-95 text-gradNavy font-extrabold text-base sm:text-lg tracking-wide shadow-xl shadow-gradGold/25 border-2 border-gradGoldSoft transition-all cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed">
+            🎡 GIRA LA RUOTA!
+          </button>
+
+          <button id="jump-to-cards-btn"
+                  type="button"
+                  class="hidden w-full py-3 px-5 rounded-2xl bg-white/10 hover:bg-white/20 border border-gradGold/50 text-gradGoldSoft font-bold text-xs sm:text-sm transition-all cursor-pointer">
+            🃏 Torna alle 4 Carte Segrete
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. QUARTO POP-UP: ENIGMA DELLE 4 CARTE SEGRETE COPERTE (z-[60])
+       ========================================================= -->
+  <div id="modal-secret-cards"
+       class="modal-backdrop fixed inset-0 z-[60] overflow-y-auto bg-gradNavy/95 backdrop-blur-md"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="secret-cards-title">
+
+    <div class="min-h-full w-full max-w-6xl mx-auto px-3.5 sm:px-5 py-6 sm:py-10 flex flex-col justify-center">
+
+      <!-- Barra superiore: Torna alla ruota (modalità libera), Vedi biglietto e Chiudi -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <button id="back-to-wheel-freeplay-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 text-xs font-semibold transition-colors cursor-pointer">
+            <span>🎡 Torna alla ruota</span>
+          </button>
+          <button id="view-boarding-from-cards-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-gradGoldSoft text-xs font-semibold transition-colors cursor-pointer">
+            <span>🎫 Carta d'Imbarco</span>
+          </button>
+        </div>
+
+        <button id="close-cards-modal-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 text-xs font-semibold transition-colors cursor-pointer">
+          <span>✕ Chiudi</span>
+        </button>
+      </div>
+
+      <!-- Intestazione Enigma delle 4 Carte Segrete -->
+      <div class="text-center max-w-2xl mx-auto mb-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-gradGold/25 border border-gradGold text-gradGoldSoft text-[11px] font-extrabold uppercase tracking-widest mb-2.5">
+          👑 Spicchio "Scegli Tu!" Sbloccato • Dott.ssa <span class="js-graduate-name">Elisabetta</span>
+        </span>
+        <h2 id="secret-cards-title" class="font-serif text-2xl sm:text-4xl font-extrabold text-white leading-tight mb-1.5">
+          L'Enigma delle 4 Carte Segrete!
+        </h2>
+        <p id="cards-helper-text" class="text-xs sm:text-sm text-white/80 leading-relaxed">
+          Dietro queste 4 carte coperte si celano dei misteriosi regali... ma prima di scoprire il tuo, dovrai affrontare questo ultimo gioco!
+        </p>
+      </div>
+
+      <!-- Pannello Dinamico Enigma (Guida Fasi 1 -> Madagascar -> Cambio/Conferma -> Svelamento) -->
+      <div id="enigma-status-box"
+           class="max-w-3xl w-full mx-auto mb-5 rounded-2xl bg-white/10 border border-gradGold/50 px-4 py-3.5 sm:px-5 sm:py-4 text-center text-white shadow-lg transition-all">
+        <!-- Popolato dinamicamente dalla macchina a stati dell'enigma -->
+      </div>
+
+      <!-- Griglia responsive delle 4 carte coperte (2x2 su smartphone, 4 in riga su desktop) -->
+      <div id="secret-cards-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 w-full mb-6">
+        <!-- Popolato dinamicamente -->
+      </div>
+
+      <!-- Banner di conferma finale (appare quando Elisabetta svela/conferma la sua carta) -->
+      <div id="chosen-card-confirmation-banner"
+           class="hidden max-w-3xl w-full mx-auto bg-gradient-to-r from-qatar via-qatarDark to-qatar rounded-3xl p-5 border-2 border-gradGold shadow-2xl text-white">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-gradGoldSoft mb-1">
+              ✈️ DESTINAZIONE UFFICIALMENTE CONFERMATA
+            </div>
+            <div id="chosen-banner-headline" class="font-serif text-xl sm:text-2xl font-extrabold leading-snug">
+              Preparati Dottoressa Elisabetta: quest'estate si vola!
+            </div>
+            <p class="text-xs text-white/85 mt-1">
+              Puoi ancora girare le altre carte coperte per curiosità o cambiare meta tra le 3 destinazioni reali!
+            </p>
+          </div>
+
+          <button id="open-updated-boarding-pass-btn"
+                  type="button"
+                  class="shrink-0 py-3 px-4 rounded-2xl bg-gradGold hover:bg-gradGoldSoft active:scale-95 text-gradNavy font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all cursor-pointer">
+            🎫 Vedi la tua Carta d'Imbarco aggiornata
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. POP-UP SEPARATO TOP-LEVEL PER IL RISULTATO DELLO SPICCHIO (z-[75])
+       Posizionato alla radice di <body> DOPO #modal-wheel per
+       garantire che nessun elemento o piolo della ruota vi passi sopra!
+       ========================================================= -->
+  <div id="modal-wheel-outcome"
+       class="modal-backdrop fixed inset-0 z-[75] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+       role="alertdialog"
+       aria-modal="true">
+    <div id="wheel-outcome-card"
+         class="modal-card w-full max-w-md rounded-3xl p-6 shadow-2xl border-2 text-center bg-gradCream border-gradGold text-gradNavy">
+      <!-- Contenuto dinamico in base allo spicchio uscito -->
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. POP-UP MOSSA DEL BANCO: CONFERMA CON COUNTDOWN SUL "SÌ"
+          PRIMA DI SVELARE LA CARTA MISTERIOSA (MADAGASCAR) (z-[80])
+       ========================================================= -->
+  <div id="modal-madagascar-prompt"
+       class="modal-backdrop fixed inset-0 z-[80] flex items-center justify-center p-4 bg-gray-900/85 backdrop-blur-sm"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="madagascar-prompt-title">
+
+    <div class="modal-card relative w-full max-w-md bg-gradCream rounded-3xl shadow-2xl border-2 border-gradGold p-6 text-center">
+
+      <!-- Pill countdown 15 secondi in tempo reale -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-qatar/10 border border-qatar/25 text-qatar font-mono text-xs font-bold mb-3">
+        <span class="inline-block w-2 h-2 rounded-full bg-qatar animate-ping"></span>
+        <span>Svelamento tra: <strong id="madagascar-countdown-seconds" class="text-sm">15</strong>s</span>
+      </div>
+
+      <!-- Badge teatrale Mossa del Banco -->
+      <div class="mb-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-gradGold/25 border border-gradGold/60 text-gradNavy text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest">
+          🎩🌴 MOSSA DEL BANCO • PONTICINO EXPRESS
+        </span>
+      </div>
+
+      <!-- Titolo dinamico con la prima carta bloccata -->
+      <h3 id="madagascar-prompt-title" class="font-serif text-2xl sm:text-3xl font-extrabold text-gradNavy leading-snug mb-3">
+        Hai bloccato la <span id="madagascar-picked-card-label" class="text-qatar">Carta 1</span>... ma attenzione!
+      </h3>
+
+      <!-- Spiegazione senza spoilerare il nome "Madagascar" prima del flip -->
+      <p class="text-xs sm:text-sm text-gradNavy/80 leading-relaxed mb-3">
+        Prima di aprire la tua <strong id="madagascar-picked-card-inline" class="text-gradNavy">Carta 1</strong>, il Banco ha estratto d'ufficio la <strong id="madagascar-target-card-inline" class="text-qatar">Carta 2</strong> per svelare subito ed escludere dal gioco una delle destinazioni coperte!
+      </p>
+
+      <p class="text-sm sm:text-base font-extrabold text-gradNavy mb-5">
+        Vuoi procedere e svelare subito la meta misteriosa esclusa dal banco?
+      </p>
+
+      <!-- Bottone singolo SÌ con barra di riempimento progressiva (15s) -->
+      <button id="madagascar-confirm-yes-btn"
+              type="button"
+              class="relative overflow-hidden w-full py-4 px-6 rounded-2xl bg-gradNavy hover:bg-gradNavy/95 active:scale-95 text-white font-extrabold text-base sm:text-lg shadow-xl border-2 border-gradGold transition-transform cursor-pointer mb-4">
+        <span id="madagascar-yes-fill-bar"
+              class="absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-500 pointer-events-none"
+              style="width: 0%;"></span>
+        <span class="relative z-10 flex items-center justify-center gap-2 drop-shadow-sm">
+          <span>SÌ, SVELA LA META MISTERIOSA!</span>
+          <span>✨</span>
+        </span>
+      </button>
+
+      <!-- Avviso scherzoso del regolamento del Banco -->
+      <div class="bg-amber-50 border border-amber-300/80 rounded-2xl p-3 text-left">
+        <p class="text-[11px] sm:text-xs text-amber-950 leading-relaxed">
+          <strong>⚠️ REGOLAMENTO DEL BANCO:</strong> Conferma premendo <strong>SÌ</strong> per scoprire quale meta viene esclusa dal gioco (allo scadere del conto alla rovescia la carta misteriosa verrà svelata automaticamente d'ufficio!).
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: CONFIGURAZIONE, CORIANDOLI, RUOTA E 4 CARTE SEGRETE
+       ========================================================= -->
+  <script>
+    /* ===========================================================
+       CONFIGURAZIONE FACILE DA MODIFICARE
+       Inserisci qui il nome della festeggiata!
+       =========================================================== */
+    const NOME_LAUREATA = "Elisabetta";
+
+    (function () {
+      /* ---------------------------------------------------------
+         0. POPOLAMENTO AUTOMATICO DEL NOME NELLA PAGINA E BIGLIETTO
+         --------------------------------------------------------- */
+      document.querySelectorAll('.js-graduate-name').forEach((el) => {
+        el.textContent = NOME_LAUREATA;
+      });
+
+      /* ---------------------------------------------------------
+         1. MOTORE CORIANDOLI SU CANVAS (LEGGERO E INTERATTIVO)
+         --------------------------------------------------------- */
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+
+      const confettiColors = ['#5C0632', '#D4AF37', '#1B2A4A', '#F3E5AB', '#10B981', '#FFFFFF'];
+      const particles = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function createParticle(x, y, isBurst) {
+        const angle = isBurst ? Math.random() * Math.PI * 2 : Math.PI / 2 + (Math.random() - 0.5) * 0.4;
+        const speed = isBurst ? (Math.random() * 8.5 + 3) : (Math.random() * 1.2 + 0.6);
+
+        return {
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: isBurst ? Math.sin(angle) * speed - 3.2 : speed,
+          size: Math.random() * 6.5 + 4,
+          color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 11,
+          gravity: isBurst ? 0.16 : 0.014,
+          drag: isBurst ? 0.985 : 0.999,
+          opacity: 1,
+          isBurst: isBurst,
+          shape: Math.random() > 0.32 ? 'rect' : 'circle'
+        };
+      }
+
+      function launchBurst(x, y, count = 70) {
+        for (let i = 0; i < count; i++) {
+          particles.push(createParticle(x, y, true));
+        }
+      }
+
+      function launchCelebrationFireworks() {
+        launchBurst(width * 0.25, height * 0.35, 65);
+        setTimeout(() => launchBurst(width * 0.75, height * 0.32, 65), 200);
+        setTimeout(() => launchBurst(width * 0.5, height * 0.42, 85), 420);
+      }
+
+      // Pioggia leggera continua di coriandoli sullo sfondo
+      for (let i = 0; i < 24; i++) {
+        particles.push(createParticle(Math.random() * width, Math.random() * height, false));
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotationSpeed;
+
+          if (p.isBurst) {
+            p.opacity -= 0.008;
+            if (p.opacity <= 0 || p.y > height + 30) {
+              particles.splice(i, 1);
+              continue;
+            }
+          } else if (p.y > height + 20) {
+            p.y = -15;
+            p.x = Math.random() * width;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.globalAlpha = Math.max(0, p.opacity);
+          ctx.fillStyle = p.color;
+
+          if (p.shape === 'rect') {
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.35, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animateConfetti);
+      }
+
+      window.addEventListener('load', () => {
+        animateConfetti();
+        setTimeout(() => launchBurst(width / 2, height * 0.3, 75), 280);
+      });
+
+      document.getElementById('extra-confetti-btn').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        launchBurst(rect.left + rect.width / 2, rect.top, 65);
+      });
+
+      /* ---------------------------------------------------------
+         2. INTERSECTION OBSERVER PER LE CARD ALLO SCROLL
+         --------------------------------------------------------- */
+      const revealCards = document.querySelectorAll('.reveal-card');
+      const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16 });
+
+      revealCards.forEach((card) => cardObserver.observe(card));
+
+      /* ---------------------------------------------------------
+         3. GESTIONE DEI POP-UP IN SEQUENZA
+         --------------------------------------------------------- */
+      const modalBoarding = document.getElementById('modal-boarding-pass');
+      const modalConfirm = document.getElementById('modal-confirm');
+      const modalWheel = document.getElementById('modal-wheel');
+      const modalSecretCards = document.getElementById('modal-secret-cards');
+      const modalWheelOutcome = document.getElementById('modal-wheel-outcome');
+      const modalMadagascarPrompt = document.getElementById('modal-madagascar-prompt');
+
+      const reopenSurpriseBtn = document.getElementById('reopen-surprise-btn');
+      const closeBoardingBtn = document.getElementById('close-boarding-btn');
+      const acceptGiftBtn = document.getElementById('accept-gift-btn');
+
+      const confirmQuestionView = document.getElementById('confirm-question-view');
+      const confirmExpiredView = document.getElementById('confirm-expired-view');
+      const countdownSecondsEl = document.getElementById('countdown-seconds');
+      const noBtnFillBar = document.getElementById('no-btn-fill-bar');
+      const confirmYesBtn = document.getElementById('confirm-yes-btn');
+      const confirmNoBtn = document.getElementById('confirm-no-btn');
+      const retryConfirmBtn = document.getElementById('retry-confirm-btn');
+
+      const closeWheelModalBtn = document.getElementById('close-wheel-modal-btn');
+      const viewBoardingFromWheelBtn = document.getElementById('view-boarding-from-wheel-btn');
+      const jumpToCardsBtn = document.getElementById('jump-to-cards-btn');
+
+      const closeCardsModalBtn = document.getElementById('close-cards-modal-btn');
+      const backToWheelFreeplayBtn = document.getElementById('back-to-wheel-freeplay-btn');
+      const viewBoardingFromCardsBtn = document.getElementById('view-boarding-from-cards-btn');
+      const openUpdatedBoardingPassBtn = document.getElementById('open-updated-boarding-pass-btn');
+
+      const surpriseTrigger = document.getElementById('surprise-trigger');
+
+      let hasAutoOpenedBoarding = false;
+      let hasAcceptedConfirm = false;
+      let hasUnlockedSecretCards = false;
+
+      // Utility blocco/sblocco scroll pagina sottostante
+      function syncBodyLock() {
+        const anyOpen =
+          modalBoarding.classList.contains('open') ||
+          modalConfirm.classList.contains('open') ||
+          modalWheel.classList.contains('open') ||
+          modalSecretCards.classList.contains('open') ||
+          modalWheelOutcome.classList.contains('open') ||
+          modalMadagascarPrompt.classList.contains('open');
+        document.body.style.overflow = anyOpen ? 'hidden' : '';
+      }
+
+      function openModal(modalEl) {
+        modalEl.classList.add('open');
+        syncBodyLock();
+      }
+
+      function closeModal(modalEl) {
+        modalEl.classList.remove('open');
+        syncBodyLock();
+      }
+
+      // Apertura automatica del PRIMO POP-UP arrivando in fondo allo scroll
+      const bottomObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasAutoOpenedBoarding) {
+            hasAutoOpenedBoarding = true;
+            launchBurst(width / 2, height * 0.42, 85);
+            setTimeout(() => openModal(modalBoarding), 380);
+          }
+        });
+      }, { threshold: 0.55 });
+
+      bottomObserver.observe(surpriseTrigger);
+
+      // Pulsante "Apri la tua sorpresa 🎁" in fondo alla pagina
+      reopenSurpriseBtn.addEventListener('click', () => {
+        if (hasUnlockedSecretCards) {
+          openModal(modalSecretCards);
+        } else if (hasAcceptedConfirm) {
+          openModal(modalWheel);
+          drawFortuneWheel();
+        } else {
+          openModal(modalBoarding);
+        }
+      });
+
+      // Chiusura primo pop-up (X o tap sullo sfondo)
+      closeBoardingBtn.addEventListener('click', () => closeModal(modalBoarding));
+      modalBoarding.addEventListener('click', (e) => {
+        if (e.target === modalBoarding) closeModal(modalBoarding);
+      });
+
+      /* ---------------------------------------------------------
+         LOGICA COUNTDOWN 30 SECONDI CON BARRA DI RIEMPIMENTO SUL "NO"
+         --------------------------------------------------------- */
+      const COUNTDOWN_DURATION_MS = 30000; // 30 secondi esatti
+      let countdownRafId = null;
+      let countdownStartTime = null;
+
+      function stopCountdown() {
+        if (countdownRafId !== null) {
+          cancelAnimationFrame(countdownRafId);
+          countdownRafId = null;
+        }
+      }
+
+      function triggerExpiredOrNoState() {
+        stopCountdown();
+        noBtnFillBar.style.width = '100%';
+        countdownSecondsEl.textContent = '0';
+        confirmQuestionView.classList.add('hidden');
+        confirmExpiredView.classList.remove('hidden');
+      }
+
+      function startConfirmationCountdown() {
+        stopCountdown();
+        confirmExpiredView.classList.add('hidden');
+        confirmQuestionView.classList.remove('hidden');
+        noBtnFillBar.style.width = '0%';
+        countdownSecondsEl.textContent = '30';
+
+        countdownStartTime = performance.now();
+
+        function tick(now) {
+          const elapsed = now - countdownStartTime;
+          const progress = Math.min(elapsed / COUNTDOWN_DURATION_MS, 1);
+          const remainingSec = Math.max(0, Math.ceil((COUNTDOWN_DURATION_MS - elapsed) / 1000));
+
+          countdownSecondsEl.textContent = String(remainingSec);
+          noBtnFillBar.style.width = (progress * 100).toFixed(2) + '%';
+
+          if (progress >= 1) {
+            triggerExpiredOrNoState();
+            return;
+          }
+          countdownRafId = requestAnimationFrame(tick);
+        }
+
+        countdownRafId = requestAnimationFrame(tick);
+      }
+
+      // Click su "Accetto il regalo!" -> va alle carte se già sbloccate, alla ruota se già confermato, o al countdown
+      acceptGiftBtn.addEventListener('click', () => {
+        closeModal(modalBoarding);
+        setTimeout(() => {
+          if (hasUnlockedSecretCards) {
+            openModal(modalSecretCards);
+          } else if (hasAcceptedConfirm) {
+            openModal(modalWheel);
+            drawFortuneWheel();
+          } else {
+            openModal(modalConfirm);
+            startConfirmationCountdown();
+          }
+        }, 220);
+      });
+
+      // Click su "NO" -> mostra messaggio scherzoso con possibilità di riprovare
+      confirmNoBtn.addEventListener('click', () => {
+        triggerExpiredOrNoState();
+      });
+
+      // Click su "Riprova subito"
+      retryConfirmBtn.addEventListener('click', () => {
+        startConfirmationCountdown();
+      });
+
+      // Click su "SÌ" -> ferma il countdown, esplodono coriandoli e apre la Ruota della Fortuna
+      confirmYesBtn.addEventListener('click', () => {
+        stopCountdown();
+        hasAcceptedConfirm = true;
+        closeModal(modalConfirm);
+        launchCelebrationFireworks();
+
+        setTimeout(() => {
+          openModal(modalWheel);
+          drawFortuneWheel();
+        }, 240);
+      });
+
+      closeWheelModalBtn.addEventListener('click', () => closeModal(modalWheel));
+      closeCardsModalBtn.addEventListener('click', () => closeModal(modalSecretCards));
+
+      // Apertura Carta d'Imbarco dalla Ruota o dalle 3 Carte
+      viewBoardingFromWheelBtn.addEventListener('click', () => {
+        closeModal(modalWheel);
+        setTimeout(() => openModal(modalBoarding), 180);
+      });
+
+      function openBoardingFromCards() {
+        closeModal(modalSecretCards);
+        setTimeout(() => openModal(modalBoarding), 180);
+      }
+      viewBoardingFromCardsBtn.addEventListener('click', openBoardingFromCards);
+      openUpdatedBoardingPassBtn.addEventListener('click', openBoardingFromCards);
+
+      /* =========================================================
+         4. RUOTA DELLA FORTUNA SENZA NOMI DESTINAZIONI + FIX PIOLO
+         ========================================================= */
+
+      // 8 Spicchi da 45° ciascuno — NESSUN NOME DI DESTINAZIONE SULLA RUOTA!
+      const WHEEL_SEGMENTS = [
+        {
+          index: 0,
+          icon: '🌴',
+          line1: 'META',
+          line2: 'SEGRETA',
+          shortBadge: '🌴 Meta Segreta',
+          bgColor: '#0E7490',
+          textColor: '#FFFFFF',
+          isGoldJackpot: false
+        },
+        {
+          index: 1,
+          icon: '🎰',
+          line1: 'LANCI',
+          line2: 'x2!',
+          shortBadge: '🎰 Lanci x2',
+          bgColor: '#065F46',
+          textColor: '#F3E5AB',
+          isGoldJackpot: false
+        },
+        {
+          index: 2,
+          icon: '🏝️',
+          line1: 'ISOLA',
+          line2: '???',
+          shortBadge: '🏝️ Isola ???',
+          bgColor: '#1B2A4A',
+          textColor: '#FFFFFF',
+          isGoldJackpot: false
+        },
+        {
+          index: 3,
+          icon: '😱',
+          line1: 'REGALO',
+          line2: 'PERSO',
+          shortBadge: '😱 Scherzo scampato',
+          bgColor: '#1F2937',
+          textColor: '#FCA5A5',
+          isGoldJackpot: false
+        },
+        {
+          index: 4,
+          icon: '✈️',
+          line1: 'VOLO',
+          line2: 'AL BUIO',
+          shortBadge: '✈️ Volo al Buio',
+          bgColor: '#5C0632',
+          textColor: '#F3E5AB',
+          isGoldJackpot: false
+        },
+        {
+          index: 5,
+          icon: '🎒',
+          line1: 'BAGAGLIO',
+          line2: 'MAX 2 KG',
+          shortBadge: '🎒 Max 2 Kg',
+          bgColor: '#7D0B45',
+          textColor: '#FFFFFF',
+          isGoldJackpot: false
+        },
+        {
+          index: 6,
+          icon: '💺',
+          line1: 'POSTO',
+          line2: 'VICINO WC',
+          shortBadge: '💺 Posto WC',
+          bgColor: '#334155',
+          textColor: '#E2E8F0',
+          isGoldJackpot: false
+        },
+        {
+          index: 7,
+          icon: '👑',
+          line1: 'SCEGLI',
+          line2: 'TU!',
+          shortBadge: '👑 Scegli Tu!',
+          bgColor: '#D4AF37',
+          textColor: '#1B2A4A',
+          isGoldJackpot: true
+        }
+      ];
+
+      // Sequenza dei 4 lanci guidati:
+      // 1° lancio -> 1 (🎰 LANCI x2!)
+      // 2° lancio -> 3 (😱 REGALO PERSO - spavento a due step + rimborso lancio)
+      // 3° lancio -> 5 (🎒 BAGAGLIO MAX 2 KG)
+      // 4° lancio -> 7 (👑 SCEGLI TU! -> apre il Gioco delle 3 Carte Segrete)
+      const NARRATIVE_SPIN_SEQUENCE = [1, 3, 5, 7];
+
+      const wheelCanvas = document.getElementById('fortune-wheel-canvas');
+      const wheelCtx = wheelCanvas.getContext('2d');
+      const wheelCanvasBox = document.getElementById('wheel-canvas-box');
+      const wheelPointerWrapper = document.getElementById('wheel-pointer-wrapper');
+      const wheelPointerSvg = document.getElementById('wheel-pointer-svg');
+      const wheelCenterHub = document.getElementById('wheel-center-hub');
+      const spinWheelBtn = document.getElementById('spin-wheel-btn');
+
+      const spinsCounterPill = document.getElementById('spins-counter-pill');
+      const spinsLabelText = document.getElementById('spins-label-text');
+      const spinsCountValue = document.getElementById('spins-count-value');
+      const unlockedEventsBar = document.getElementById('unlocked-events-bar');
+      const wheelSubtitleText = document.getElementById('wheel-subtitle-text');
+      const outcomeCard = document.getElementById('wheel-outcome-card');
+
+      let remainingSpins = 2;
+      let narrativeStepIndex = 0;
+      let isFreePlayMode = false;
+      let isWheelSpinning = false;
+      let currentRotationDeg = 0;
+
+      /* ---------------------------------------------------------
+         TRIPLA PROTEZIONE VISIBILITÀ PIOLO / PUNTATORE E MOZZO
+         Nasconde esplicitamente piolo e mozzo quando si apre il pop-up
+         del risultato e li ripristina alla chiusura!
+         --------------------------------------------------------- */
+      function setWheelPointerAndHubVisible(isVisible) {
+        if (isVisible) {
+          wheelPointerWrapper.classList.remove('opacity-0', 'pointer-events-none');
+          wheelPointerWrapper.classList.add('opacity-100');
+          wheelCenterHub.classList.remove('opacity-0', 'pointer-events-none');
+          wheelCenterHub.classList.add('opacity-100');
+        } else {
+          wheelPointerSvg.classList.remove('tick-kick');
+          wheelPointerWrapper.classList.remove('opacity-100');
+          wheelPointerWrapper.classList.add('opacity-0', 'pointer-events-none');
+          wheelCenterHub.classList.remove('opacity-100');
+          wheelCenterHub.classList.add('opacity-0', 'pointer-events-none');
+        }
+      }
+
+      function openWheelOutcomeModal() {
+        setWheelPointerAndHubVisible(false);
+        openModal(modalWheelOutcome);
+      }
+
+      function closeWheelOutcomeModal() {
+        closeModal(modalWheelOutcome);
+        setWheelPointerAndHubVisible(true);
+      }
+
+      /* ---------------------------------------------------------
+         WEB AUDIO API: SUONO "TICK" SUI PIOLI DURANTE LA ROTAZIONE
+         --------------------------------------------------------- */
+      let audioCtx = null;
+
+      function playPegTickSound() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(640, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.032);
+
+          gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.038);
+        } catch (err) {
+          // Ignora silenziosamente se l'audio non è disponibile
+        }
+      }
+
+      let pointerTimeoutId = null;
+      function triggerPointerKick() {
+        wheelPointerSvg.classList.add('tick-kick');
+        playPegTickSound();
+        if (pointerTimeoutId) clearTimeout(pointerTimeoutId);
+        pointerTimeoutId = setTimeout(() => {
+          wheelPointerSvg.classList.remove('tick-kick');
+        }, 68);
+      }
+
+      /* ---------------------------------------------------------
+         DISEGNO CANVAS HD DELLA RUOTA A 8 SPICCHI (SENZA NOMI METE)
+         --------------------------------------------------------- */
+      function drawFortuneWheel() {
+        const boxRect = wheelCanvasBox.getBoundingClientRect();
+        const cssSize = Math.max(280, Math.floor(boxRect.width || 320));
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+
+        if (wheelCanvas.width !== cssSize * dpr || wheelCanvas.height !== cssSize * dpr) {
+          wheelCanvas.width = cssSize * dpr;
+          wheelCanvas.height = cssSize * dpr;
+        }
+
+        wheelCtx.save();
+        wheelCtx.scale(dpr, dpr);
+        wheelCtx.clearRect(0, 0, cssSize, cssSize);
+
+        const cx = cssSize / 2;
+        const cy = cssSize / 2;
+        const outerBezelRadius = cssSize / 2 - 3;
+        const wheelRadius = outerBezelRadius - 13;
+        const numSegments = WHEEL_SEGMENTS.length;
+        const sliceAngleRad = (Math.PI * 2) / numSegments; // 45°
+
+        // 1. Ghiera esterna dorata
+        const bezelGrad = wheelCtx.createLinearGradient(0, 0, cssSize, cssSize);
+        bezelGrad.addColorStop(0, '#F3E5AB');
+        bezelGrad.addColorStop(0.35, '#D4AF37');
+        bezelGrad.addColorStop(0.7, '#9A7B1C');
+        bezelGrad.addColorStop(1, '#F3E5AB');
+
+        wheelCtx.beginPath();
+        wheelCtx.arc(cx, cy, outerBezelRadius, 0, Math.PI * 2);
+        wheelCtx.fillStyle = bezelGrad;
+        wheelCtx.fill();
+        wheelCtx.lineWidth = 2;
+        wheelCtx.strokeStyle = '#3F0322';
+        wheelCtx.stroke();
+
+        // Anello interno blu notte sotto la ghiera
+        wheelCtx.beginPath();
+        wheelCtx.arc(cx, cy, wheelRadius + 2, 0, Math.PI * 2);
+        wheelCtx.fillStyle = '#1B2A4A';
+        wheelCtx.fill();
+
+        // 2. Spicchi ruotati di currentRotationDeg
+        wheelCtx.save();
+        wheelCtx.translate(cx, cy);
+        wheelCtx.rotate((currentRotationDeg * Math.PI) / 180);
+
+        const isCompact = cssSize < 330;
+        const fontSize = isCompact ? 10.5 : 12;
+        const iconFontSize = isCompact ? 15 : 17;
+
+        for (let i = 0; i < numSegments; i++) {
+          const seg = WHEEL_SEGMENTS[i];
+          const startRad = -Math.PI / 2 + i * sliceAngleRad;
+          const endRad = startRad + sliceAngleRad;
+          const midRad = startRad + sliceAngleRad / 2;
+
+          wheelCtx.beginPath();
+          wheelCtx.moveTo(0, 0);
+          wheelCtx.arc(0, 0, wheelRadius, startRad, endRad);
+          wheelCtx.closePath();
+          wheelCtx.fillStyle = seg.bgColor;
+          wheelCtx.fill();
+
+          wheelCtx.lineWidth = 2;
+          wheelCtx.strokeStyle = '#F3E5AB';
+          wheelCtx.stroke();
+
+          // Etichetta su 2 righe + emoji radiale ben leggibile
+          wheelCtx.save();
+          wheelCtx.rotate(midRad);
+          wheelCtx.textAlign = 'right';
+          wheelCtx.textBaseline = 'middle';
+
+          if (!seg.isGoldJackpot) {
+            wheelCtx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+            wheelCtx.shadowBlur = 3;
+            wheelCtx.shadowOffsetX = 0;
+            wheelCtx.shadowOffsetY = 1;
+          }
+
+          // Emoji vicina al bordo esterno
+          wheelCtx.font = `${iconFontSize}px "Plus Jakarta Sans", sans-serif`;
+          wheelCtx.fillText(seg.icon, wheelRadius - 12, 0);
+
+          // Testo su due righe compatte verso l'interno
+          wheelCtx.fillStyle = seg.textColor;
+          wheelCtx.font = `${seg.isGoldJackpot ? '900' : '800'} ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+          const textRightX = wheelRadius - (isCompact ? 33 : 38);
+          wheelCtx.fillText(seg.line1, textRightX, -6.5);
+          wheelCtx.fillText(seg.line2, textRightX, 7);
+
+          wheelCtx.restore();
+        }
+
+        // 3. Pioli dorati disegnati direttamente sul canvas lungo la ghiera
+        for (let i = 0; i < numSegments; i++) {
+          const pegAngle = -Math.PI / 2 + i * sliceAngleRad;
+          const pegDist = wheelRadius + 6.5;
+          const px = Math.cos(pegAngle) * pegDist;
+          const py = Math.sin(pegAngle) * pegDist;
+
+          wheelCtx.beginPath();
+          wheelCtx.arc(px, py, 4.2, 0, Math.PI * 2);
+          wheelCtx.fillStyle = '#FFFDF7';
+          wheelCtx.fill();
+          wheelCtx.lineWidth = 1.5;
+          wheelCtx.strokeStyle = '#5C0632';
+          wheelCtx.stroke();
+        }
+
+        wheelCtx.restore();
+        wheelCtx.restore();
+      }
+
+      window.addEventListener('resize', () => {
+        if (modalWheel.classList.contains('open')) {
+          drawFortuneWheel();
+        }
+      });
+
+      function updateSpinsCounterUI(newCount, animate = true) {
+        remainingSpins = newCount;
+        spinsCountValue.textContent = isFreePlayMode ? '∞' : String(remainingSpins);
+        spinsLabelText.textContent = isFreePlayMode ? 'Lanci divertimento:' : 'Lanci rimasti:';
+
+        if (animate) {
+          spinsCounterPill.classList.remove('spins-pop');
+          void spinsCounterPill.offsetWidth;
+          spinsCounterPill.classList.add('spins-pop');
+        }
+      }
+
+      function addUnlockedEventBadge(text) {
+        const badge = document.createElement('span');
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/10 border border-gradGold/40 text-gradGoldSoft text-[11px] font-semibold';
+        badge.textContent = text;
+        unlockedEventsBar.appendChild(badge);
+      }
+
+      /* ---------------------------------------------------------
+         ANIMAZIONE ROTAZIONE VERSO LO SPICCHIO TARGET A ORE 12
+         --------------------------------------------------------- */
+      function spinToSegment(targetIndex, exactCenter, durationMs, onComplete) {
+        if (isWheelSpinning) return;
+        isWheelSpinning = true;
+        spinWheelBtn.disabled = true;
+
+        const sliceDeg = 360 / WHEEL_SEGMENTS.length; // 45°
+        const jitterDeg = exactCenter ? 0 : (Math.random() * 20) - 10;
+        const desiredMod = (360 - (targetIndex * sliceDeg + sliceDeg / 2 + jitterDeg) + 360) % 360;
+
+        const currentMod = ((currentRotationDeg % 360) + 360) % 360;
+        let deltaToTarget = (desiredMod - currentMod + 360) % 360;
+        if (deltaToTarget < 45) {
+          deltaToTarget += 360;
+        }
+
+        const extraFullSpins = (exactCenter ? 6 : (5 + Math.floor(Math.random() * 2))) * 360;
+        const startDeg = currentRotationDeg;
+        const finalDeg = startDeg + extraFullSpins + deltaToTarget;
+        const startTime = performance.now();
+
+        let lastBoundaryIndex = Math.floor(startDeg / sliceDeg);
+
+        function easeOutCubicQuint(t) {
+          return 1 - Math.pow(1 - t, exactCenter ? 4.8 : 4.3);
+        }
+
+        function animateWheelFrame(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(elapsed / durationMs, 1);
+          const eased = easeOutCubicQuint(t);
+
+          currentRotationDeg = startDeg + (finalDeg - startDeg) * eased;
+          drawFortuneWheel();
+
+          const currentBoundaryIndex = Math.floor(currentRotationDeg / sliceDeg);
+          if (currentBoundaryIndex > lastBoundaryIndex) {
+            lastBoundaryIndex = currentBoundaryIndex;
+            triggerPointerKick();
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(animateWheelFrame);
+          } else {
+            currentRotationDeg = finalDeg;
+            drawFortuneWheel();
+            isWheelSpinning = false;
+            spinWheelBtn.disabled = false;
+            onComplete(WHEEL_SEGMENTS[targetIndex]);
+          }
+        }
+
+        requestAnimationFrame(animateWheelFrame);
+      }
+
+      function handleSpinTrigger() {
+        if (isWheelSpinning) return;
+
+        // Modalità libera (100% casuale) dopo aver sbloccato le 3 carte
+        if (isFreePlayMode) {
+          const randomIndex = Math.floor(Math.random() * WHEEL_SEGMENTS.length);
+          spinToSegment(randomIndex, false, 4000, (segment) => {
+            showFreePlayOutcomeModal(segment);
+          });
+          return;
+        }
+
+        if (remainingSpins <= 0 || narrativeStepIndex >= NARRATIVE_SPIN_SEQUENCE.length) return;
+
+        const targetSegmentIndex = NARRATIVE_SPIN_SEQUENCE[narrativeStepIndex];
+        const currentStepNumber = narrativeStepIndex + 1;
+        const isFinalJackpotSpin = currentStepNumber === 4;
+        narrativeStepIndex++;
+
+        // Scala 1 lancio alla partenza della ruota
+        updateSpinsCounterUI(remainingSpins - 1, true);
+
+        spinToSegment(
+          targetSegmentIndex,
+          isFinalJackpotSpin,
+          isFinalJackpotSpin ? 4800 : 4150,
+          (segment) => {
+            showNarrativeOutcomeModal(currentStepNumber, segment);
+          }
+        );
+      }
+
+      spinWheelBtn.addEventListener('click', handleSpinTrigger);
+      wheelCenterHub.addEventListener('click', handleSpinTrigger);
+
+      /* ---------------------------------------------------------
+         MODALI RISULTATO DEI 4 LANCI GUIDATI
+         --------------------------------------------------------- */
+      function showNarrativeOutcomeModal(stepNumber, segment) {
+        outcomeCard.className = 'modal-card w-full max-w-md rounded-3xl p-6 shadow-2xl border-2 text-center bg-gradCream border-gradGold text-gradNavy';
+
+        // LANCIO 1 (2 -> 1, atterra su 🎰 LANCI x2! -> 1 x 2 = 2 lanci rimasti!)
+        if (stepNumber === 1) {
+          launchBurst(width / 2, height * 0.38, 70);
+          addUnlockedEventBadge(segment.shortBadge);
+
+          outcomeCard.innerHTML = `
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-700/10 border border-emerald-700/25 flex items-center justify-center text-4xl mb-3">
+              🎰
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-gradGold/25 text-qatar text-[11px] font-extrabold uppercase tracking-widest mb-2">
+              Bonus Laurea Attivato!
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-qatar mb-2.5">
+              🎰 LANCI RADDOPPIATI!
+            </h3>
+            <p class="text-sm text-gradNavy/85 leading-relaxed mb-6">
+              Colpo di fortuna Dottoressa! Il tuo lancio residuo viene subito raddoppiato !
+            </p>
+            <button id="outcome-continue-btn"
+                    type="button"
+                    class="w-full py-3.5 px-6 rounded-2xl bg-qatar hover:bg-qatarDark active:scale-95 text-white font-bold text-sm shadow-lg transition-all cursor-pointer">
+              LETSGOSKI! Rifacciamo 2 lanci 🎟️
+            </button>
+          `;
+
+          openWheelOutcomeModal();
+          document.getElementById('outcome-continue-btn').addEventListener('click', () => {
+            closeWheelOutcomeModal();
+            setTimeout(() => updateSpinsCounterUI(2, true), 160);
+          });
+          return;
+        }
+
+        // LANCIO 2 (2 -> 1, atterra su 😱 REGALO PERSO -> scherzo a 2 step + rimborso lancio a 2)
+        if (stepNumber === 2) {
+          outcomeCard.className = 'modal-card alarm-shake w-full max-w-md rounded-3xl p-6 shadow-2xl border-2 text-center bg-red-950 border-red-500 text-white';
+
+          outcomeCard.innerHTML = `
+            <div class="inline-block px-3.5 py-1 rounded-md border-2 border-red-400 text-red-300 font-mono text-xs font-extrabold uppercase tracking-[0.2em] mb-3 -rotate-2">
+              VIAGGIO REVOCATO
+            </div>
+            <div class="text-5xl mb-2">😱</div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-red-200 mb-3">
+              🚨 REGALO PERSO!
+            </h3>
+            <p class="text-sm text-red-100/90 leading-relaxed mb-6">
+              Ahi ahi ahi... la ruota si è fermata sullo spicchio peggiore! Il regalo viene ufficialmente annullato e riassegnato <strong>al tuo ragazzo</strong>.
+            </p>
+            <button id="scare-relief-btn"
+                    type="button"
+                    class="w-full py-4 px-5 rounded-2xl bg-red-600 hover:bg-red-500 active:scale-95 text-white font-extrabold text-sm shadow-lg border border-red-300/50 transition-all cursor-pointer">
+              Aspetta, non è possibile! 😭
+            </button>
+          `;
+
+          openWheelOutcomeModal();
+
+          document.getElementById('scare-relief-btn').addEventListener('click', () => {
+            launchCelebrationFireworks();
+            addUnlockedEventBadge(segment.shortBadge);
+
+            outcomeCard.className = 'modal-card w-full max-w-md rounded-3xl p-6 shadow-2xl border-2 text-center bg-gradient-to-br from-qatar via-qatarDark to-gradNavy border-gradGold text-white';
+            outcomeCard.innerHTML = `
+              <div class="text-5xl mb-3">😂🎉</div>
+              <span class="inline-block px-3 py-1 rounded-full bg-gradGold/25 border border-gradGold/50 text-gradGoldSoft text-[11px] font-extrabold uppercase tracking-widest mb-2">
+                E si ruzzaaa!
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-gradGoldSoft mb-3">
+                SCHERZAVO DOC!
+              </h3>
+              <p class="text-sm text-white/90 leading-relaxed mb-6">
+                Ma figurati se parto senza la festeggiata! Il tuo biglietto è intoccabile e per lo spavento ti rimborso pure il tiro: torni subito a <strong>2 lanci rimasti</strong>!
+              </p>
+              <button id="outcome-continue-btn"
+                      type="button"
+                      class="w-full py-3.5 px-6 rounded-2xl bg-gradGold hover:bg-gradGoldSoft active:scale-95 text-gradNavy font-extrabold text-sm shadow-lg transition-all cursor-pointer">
+                LETSGOSKI! Riprendiamoci i 2 lanci 🎟️
+              </button>
+            `;
+
+            document.getElementById('outcome-continue-btn').addEventListener('click', () => {
+              closeWheelOutcomeModal();
+              setTimeout(() => updateSpinsCounterUI(2, true), 160);
+            });
+          });
+          return;
+        }
+
+        // LANCIO 3 (2 -> 1, atterra su 🎒 BAGAGLIO MAX 2 KG)
+        if (stepNumber === 3) {
+          addUnlockedEventBadge(segment.shortBadge);
+
+          outcomeCard.innerHTML = `
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-qatar/10 border border-qatar/20 flex items-center justify-center text-4xl mb-3">
+              🎒
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold uppercase tracking-widest mb-2">
+              Restrizione Bagaglio Estivo
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-gradNavy mb-2.5">
+              🎒 BAGAGLIO MAX 2.0 KG!
+            </h3>
+            <p class="text-sm text-gradNavy/85 leading-relaxed mb-6">
+              Attenzione: franchigia bagaglio limitata a <strong>2,0 kg totali</strong> per tutta la vacanza (scarpe, costumi e piastra per capelli inclusi)!
+            </p>
+            <button id="outcome-continue-btn"
+                    type="button"
+                    class="w-full py-3.5 px-6 rounded-2xl bg-qatar hover:bg-qatarDark active:scale-95 text-white font-bold text-sm shadow-lg transition-all cursor-pointer">
+              Vai con l'ultimo lancio decisivo! 🔥
+            </button>
+          `;
+
+          openWheelOutcomeModal();
+          document.getElementById('outcome-continue-btn').addEventListener('click', closeWheelOutcomeModal);
+          return;
+        }
+
+        // LANCIO 4 (1 -> 0, atterra al centro esatto di 👑 SCEGLI TU! -> apre le 4 Carte Segrete)
+        if (stepNumber === 4) {
+          hasUnlockedSecretCards = true;
+          launchCelebrationFireworks();
+          setTimeout(launchCelebrationFireworks, 360);
+          addUnlockedEventBadge(segment.shortBadge);
+
+          outcomeCard.className = 'modal-card w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl border-2 text-center bg-gradient-to-br from-gradNavy via-qatarDark to-qatar border-gradGold text-white';
+          outcomeCard.innerHTML = `
+            <div class="w-20 h-20 mx-auto rounded-full bg-gradGold/20 border-2 border-gradGold flex items-center justify-center text-5xl mb-4 shadow-inner">
+              👑
+            </div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gradGold text-gradNavy text-[11px] font-extrabold uppercase tracking-widest mb-3">
+              Spicchio d'Oro Conquistato!
+            </span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-gradGoldSoft mb-3">
+              👑 JACKPOT DI LAUREA: SCEGLI TU!
+            </h3>
+            <p class="text-sm text-white/90 leading-relaxed mb-6">
+              La ruota si inchina alla Dottoressa <strong>${NOME_LAUREATA}</strong>! Hai appena sbloccato il <strong>Gioco delle 4 Carte Segrete</strong>: scopri cosa si nasconde dietro di esse!
+            </p>
+            <button id="go-to-secret-cards-btn"
+                    type="button"
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gradGold via-amber-300 to-gradGold hover:brightness-105 active:scale-95 text-gradNavy font-extrabold text-base shadow-xl transition-all cursor-pointer">
+              Vai alle 4 Carte Segrete! 🃏✈️
+            </button>
+          `;
+
+          openWheelOutcomeModal();
+          document.getElementById('go-to-secret-cards-btn').addEventListener('click', () => {
+            closeWheelOutcomeModal();
+            closeModal(modalWheel);
+            setTimeout(() => {
+              openModal(modalSecretCards);
+              launchCelebrationFireworks();
+            }, 200);
+          });
+        }
+      }
+
+      /* ---------------------------------------------------------
+         MODALE MODALITÀ LIBERA DELLA RUOTA (SE TORNA ALLA RUOTA)
+         --------------------------------------------------------- */
+      function showFreePlayOutcomeModal(segment) {
+        outcomeCard.className = 'modal-card w-full max-w-md rounded-3xl p-6 shadow-2xl border-2 text-center bg-gradCream border-gradGold text-gradNavy';
+
+        const freePlayDetails = {
+          0: {
+            emoji: '🌴',
+            title: '🌴 META SEGRETA TROPICALE!',
+            body: 'Palme, oceano caldo e passaporto alla mano! Le destinazioni vere ti aspettano dietro le 4 Carte Segrete.'
+          },
+          1: {
+            emoji: '🎰',
+            title: '🎰 LANCI INFINITI x2!',
+            body: 'Sei già in modalità divertimento con lanci illimitati: puoi far girare la ruota quante volte vuoi!'
+          },
+          2: {
+            emoji: '🏝️',
+            title: '🏝️ ISOLA MISTERIOSA ???',
+            body: 'Acque cristalline e tramonti sull\'oceano... quale delle 4 carte segrete sarà la tua preferita?'
+          },
+          3: {
+            emoji: '😱',
+            title: '😱 REGALO PERSO (DISATTIVATO!)',
+            body: 'Ormai hai vinto lo spicchio d\'oro "Scegli Tu!": questo spicchio maledetto non può più farti nulla!'
+          },
+          4: {
+            emoji: '✈️',
+            title: '✈️ VOLO AL BUIO!',
+            body: 'Presentarsi in aeroporto senza sapere dove si atterra? Per fortuna hai sbloccato le 4 Carte Segrete per decidere tu!'
+          },
+          5: {
+            emoji: '🎒',
+            title: '🎒 ANCORA MAX 2 KG?!',
+            body: 'Clausola già annullata dal decreto di laurea: valigia grande in stiva garantita!'
+          },
+          6: {
+            emoji: '💺',
+            title: '💺 FILA 44: POSTO VICINO AL WC!',
+            body: 'Sedile bloccato accanto alla toilette per tutto il volo intercontinentale... meno male che sulla tua carta d\'imbarco il posto è "Accanto a me (Grazie)"!'
+          },
+          7: {
+            emoji: '👑',
+            title: '👑 ANCORA SCEGLI TU!',
+            body: 'Anche in modalità 100% casuale la ruota conferma: la meta la sceglie la Dottoressa ' + NOME_LAUREATA + '!'
+          }
+        };
+
+        const info = freePlayDetails[segment.index];
+        if (segment.index === 7 || segment.index === 0 || segment.index === 2) {
+          launchBurst(width / 2, height * 0.38, 60);
+        }
+
+        outcomeCard.innerHTML = `
+          <div class="text-5xl mb-3">${info.emoji}</div>
+          <span class="inline-block px-3 py-1 rounded-full bg-qatar/10 text-qatar text-[10px] font-extrabold uppercase tracking-widest mb-2">
+            Giro Libero Divertimento
+          </span>
+          <h3 class="font-serif text-2xl font-extrabold text-qatar mb-2.5">
+            ${info.title}
+          </h3>
+          <p class="text-sm text-gradNavy/85 leading-relaxed mb-6">
+            ${info.body}
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="freeplay-spin-again-btn"
+                    type="button"
+                    class="py-3 px-4 rounded-2xl bg-gray-200 hover:bg-gray-300 text-gradNavy font-bold text-xs transition-colors cursor-pointer">
+              🎡 Gira ancora
+            </button>
+            <button id="freeplay-back-cards-btn"
+                    type="button"
+                    class="py-3 px-4 rounded-2xl bg-qatar hover:bg-qatarDark text-white font-bold text-xs transition-colors cursor-pointer">
+              🃏 Torna alle 4 Carte
+            </button>
+          </div>
+        `;
+
+        openWheelOutcomeModal();
+
+        document.getElementById('freeplay-spin-again-btn').addEventListener('click', closeWheelOutcomeModal);
+        document.getElementById('freeplay-back-cards-btn').addEventListener('click', () => {
+          closeWheelOutcomeModal();
+          closeModal(modalWheel);
+          setTimeout(() => openModal(modalSecretCards), 180);
+        });
+      }
+
+      // Navigazione tra 4 Carte Segrete e Ruota in modalità libera
+      backToWheelFreeplayBtn.addEventListener('click', () => {
+        isFreePlayMode = true;
+        updateSpinsCounterUI(0, false);
+        wheelSubtitleText.textContent = 'Modalità divertimento attiva (∞ lanci casuali)! Quando vuoi, torna alle 4 Carte Segrete qui sotto.';
+        jumpToCardsBtn.classList.remove('hidden');
+
+        closeModal(modalSecretCards);
+        setTimeout(() => {
+          openModal(modalWheel);
+          drawFortuneWheel();
+        }, 180);
+      });
+
+      jumpToCardsBtn.addEventListener('click', () => {
+        closeModal(modalWheel);
+        setTimeout(() => openModal(modalSecretCards), 180);
+      });
+
+      /* =========================================================
+         5. ENIGMA DELLE 4 CARTE SEGRETE (MONTY HALL + MADAGASCAR)
+         ========================================================= */
+      const realDestinations = [
+        {
+          id: 'kenya',
+          name: 'Kenya',
+          prepositionPhrase: 'in Kenya',
+          airportCode: 'MBA',
+          tagline: 'Savana & Oceano Indiano',
+          description: 'Savana sconfinata, emozionanti safari tra i Big Five all\'alba e puro relax sulle spiagge bianche bagnate dall\'Oceano Indiano.',
+          imageUrl: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=80',
+          fallbackPlaceholder: 'https://placehold.co/800x520/5C0632/F3E5AB?text=Kenya+Safari+%26+Ocean',
+          gradientFallback: 'linear-gradient(135deg, #7C2D12 0%, #D97706 100%)',
+          isExcludedDecoy: false
+        },
+        {
+          id: 'zanzibar',
+          name: 'Zanzibar',
+          prepositionPhrase: 'a Zanzibar',
+          airportCode: 'ZNZ',
+          tagline: 'L\'Isola delle Spezie',
+          description: 'L\'isola delle spezie, dove la sabbia è bianca come borotalco, le maree disegnano paesaggi magici e le acque turchesi tolgono il fiato.',
+          imageUrl: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=900&q=80',
+          fallbackPlaceholder: 'https://placehold.co/800x520/0E7490/FDFBF7?text=Zanzibar+Turquoise+Sea',
+          gradientFallback: 'linear-gradient(135deg, #0E7490 0%, #22D3EE 100%)',
+          isExcludedDecoy: false
+        },
+        {
+          id: 'bali',
+          name: 'Bali',
+          prepositionPhrase: 'a Bali',
+          airportCode: 'DPS',
+          tagline: 'L\'Isola degli Dei',
+          description: 'L\'Isola degli Dei, sospesa tra risaie a terrazza color smeraldo, antichi templi sull\'acqua, giungla tropicale e tramonti infuocati sull\'oceano.',
+          imageUrl: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80',
+          fallbackPlaceholder: 'https://placehold.co/800x520/065F46/F3E5AB?text=Bali+Island+of+Gods',
+          gradientFallback: 'linear-gradient(135deg, #065F46 0%, #10B981 100%)',
+          isExcludedDecoy: false
+        }
+      ];
+
+      // Carta rivelata di default dal banco dopo la prima scelta di Elisabetta
+      const madagascarDecoyDestination = {
+        id: 'madagascar',
+        name: 'Madagascar',
+        prepositionPhrase: 'in Madagascar',
+        airportCode: 'NOS',
+        tagline: 'Baobab & Oceano Indiano',
+        description: 'Viali di baobab giganti al tramonto, lemuri curiosi e acque turchesi a Nosy Be... svelata ed esclusa di default dal banco, aspettiamo la magistrale e forse ci possiamo pensare...',
+        imageUrl: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=80',
+        fallbackPlaceholder: 'https://placehold.co/800x520/92400E/FEF3C7?text=Madagascar+Baobab+Avenue',
+        gradientFallback: 'linear-gradient(135deg, #78350F 0%, #D97706 100%)',
+        isExcludedDecoy: true
+      };
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      const secretCardsGrid = document.getElementById('secret-cards-grid');
+      const cardsHelperText = document.getElementById('cards-helper-text');
+      const enigmaStatusBox = document.getElementById('enigma-status-box');
+      const confirmationBanner = document.getElementById('chosen-card-confirmation-banner');
+      const chosenBannerHeadline = document.getElementById('chosen-banner-headline');
+      const bpToCode = document.getElementById('bp-to-code');
+      const bpToLabel = document.getElementById('bp-to-label');
+
+      // Elementi del pop-up intermedio per svelare la meta misteriosa (Madagascar)
+      const madagascarCountdownSecondsEl = document.getElementById('madagascar-countdown-seconds');
+      const madagascarPickedCardLabel = document.getElementById('madagascar-picked-card-label');
+      const madagascarPickedCardInline = document.getElementById('madagascar-picked-card-inline');
+      const madagascarTargetCardInline = document.getElementById('madagascar-target-card-inline');
+      const madagascarConfirmYesBtn = document.getElementById('madagascar-confirm-yes-btn');
+      const madagascarYesFillBar = document.getElementById('madagascar-yes-fill-bar');
+
+      // Stati dell'enigma:
+      // 'AWAITING_FIRST_PICK' -> 'AWAITING_MADAGASCAR_CONFIRM' -> 'REVEALING_MADAGASCAR' -> 'AWAITING_SWITCH_DECISION' -> 'FINAL_CHOICE_REVEALED'
+      let enigmaPhase = 'AWAITING_FIRST_PICK';
+      let initialPickedIndex = null;
+      let madagascarIndex = null;
+      let finalPickedIndex = null;
+      let cardSlotAssignments = [null, null, null, null]; // Popolato dinamicamente al 1° tocco!
+      let chosenDestinationId = null;
+
+      // Timer countdown 15s sul pulsante SÌ per lo svelamento della meta misteriosa
+      const MADAGASCAR_COUNTDOWN_MS = 15000;
+      let madagascarCountdownRafId = null;
+      let madagascarCountdownStart = null;
+
+      function stopMadagascarCountdown() {
+        if (madagascarCountdownRafId !== null) {
+          cancelAnimationFrame(madagascarCountdownRafId);
+          madagascarCountdownRafId = null;
+        }
+      }
+
+      // Genera l'HTML del fronte rivelato (.flip-card-back) per uno slot non appena viene assegnata la meta
+      function populateCardBackFace(slotIndex, dest) {
+        const wrapper = secretCardsGrid.querySelector(`[data-card-index="${slotIndex}"]`);
+        if (!wrapper) return;
+        const backContainer = wrapper.querySelector('.flip-card-back');
+
+        if (dest.isExcludedDecoy) {
+          // Layout speciale per il Madagascar (svelato ed escluso dal banco)
+          backContainer.className =
+            'flip-card-back flip-card-revealed bg-stone-100 flex flex-col border-2 border-amber-500/70 cursor-default opacity-95';
+          backContainer.innerHTML = `
+            <div class="relative h-32 sm:h-44 w-full overflow-hidden shrink-0" style="background: ${dest.gradientFallback};">
+              <img src="${dest.imageUrl}"
+                   alt="${dest.name}"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='${dest.fallbackPlaceholder}';"
+                   class="w-full h-full object-cover grayscale-[25%]">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+
+              <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-amber-500 text-gradNavy text-[10px] font-extrabold uppercase tracking-wider shadow-md">
+                🌴 Svelata dal Banco
+              </div>
+
+              <div class="absolute bottom-2.5 left-3 right-3 text-left text-white">
+                <div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-amber-200 font-bold">
+                  ${dest.tagline}
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-extrabold leading-tight">
+                  ${dest.name}
+                </h3>
+              </div>
+            </div>
+
+            <div class="flex-1 p-3 sm:p-4 flex flex-col justify-between text-left bg-stone-100">
+              <p class="text-[10.5px] sm:text-xs text-gradNavy/85 leading-snug sm:leading-relaxed">
+                ${dest.description}
+              </p>
+
+              <div class="pt-2 mt-1.5 border-t border-stone-300">
+                <div class="w-full py-2 px-3 rounded-xl bg-stone-300/80 text-stone-700 font-extrabold text-[10px] sm:text-xs text-center uppercase tracking-wider">
+                  ❌ Esclusa dall'enigma
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          // Layout completo per le 3 destinazioni reali (Kenya, Zanzibar, Bali)
+          backContainer.className =
+            'flip-card-back flip-card-revealed bg-white flex flex-col border-2 border-gradGold cursor-default';
+          backContainer.innerHTML = `
+            <div class="relative h-32 sm:h-44 w-full overflow-hidden shrink-0" style="background: ${dest.gradientFallback};">
+              <img src="${dest.imageUrl}"
+                   alt="${dest.name}"
+                   loading="lazy"
+                   onerror="this.onerror=null;this.src='${dest.fallbackPlaceholder}';"
+                   class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+
+              <!-- Badge oro attivo sulla carta confermata -->
+              <div class="js-chosen-badge hidden absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-gradGold text-gradNavy text-[10px] font-extrabold uppercase tracking-wider shadow-md">
+                ✈️ Meta Scelta!
+              </div>
+
+              <div class="absolute bottom-2.5 left-3 right-3 text-left text-white">
+                <div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gradGoldSoft font-bold">
+                  ${dest.tagline}
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-extrabold leading-tight">
+                  ${dest.name}
+                </h3>
+              </div>
+            </div>
+
+            <!-- Descrizione + Bottone "Scelgo [Meta]! ✈️" -->
+            <div class="flex-1 p-3 sm:p-4 flex flex-col justify-between text-left bg-gradCream">
+              <p class="text-[11px] sm:text-xs text-gradNavy/85 leading-snug sm:leading-relaxed">
+                ${dest.description}
+              </p>
+
+              <div class="pt-2 mt-1.5 border-t border-gradGold/25 space-y-2">
+                <div class="flex items-center justify-between text-[10px] font-bold text-qatar/80">
+                  <span>☀️ Volo ${dest.airportCode}</span>
+                  <span>Con me ❤️</span>
+                </div>
+                <button type="button"
+                        class="js-choose-dest-btn w-full py-2.5 px-3 rounded-xl bg-qatar hover:bg-qatarDark active:scale-95 text-white font-extrabold text-[11px] sm:text-xs shadow-md transition-all cursor-pointer">
+                  Scelgo ${dest.name}! ✈️
+                </button>
+              </div>
+            </div>
+          `;
+
+          const chooseBtn = backContainer.querySelector('.js-choose-dest-btn');
+          chooseBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectDestination(dest);
+          });
+        }
+      }
+
+      // Aggiorna lo stato visivo dei pulsanti "Scelgo [Meta]" e il glow sulla carta scelta
+      function updateSecretCardsSelectionUI() {
+        const allWrappers = secretCardsGrid.querySelectorAll('.flip-card');
+        allWrappers.forEach((wrapper) => {
+          const idx = Number(wrapper.getAttribute('data-card-index'));
+          const destObj = cardSlotAssignments[idx];
+          if (!destObj || destObj.isExcludedDecoy) return;
+
+          const innerEl = wrapper.querySelector('.flip-card-inner');
+          const chosenBadge = wrapper.querySelector('.js-chosen-badge');
+          const selectBtn = wrapper.querySelector('.js-choose-dest-btn');
+          if (!selectBtn || !chosenBadge) return;
+
+          const isChosen = chosenDestinationId === destObj.id;
+
+          if (isChosen) {
+            innerEl.classList.add('chosen-card-glow');
+            chosenBadge.classList.remove('hidden');
+            selectBtn.className =
+              'js-choose-dest-btn w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] sm:text-xs shadow-md transition-all cursor-pointer';
+            selectBtn.textContent = '✅ Meta Confermata!';
+          } else {
+            innerEl.classList.remove('chosen-card-glow');
+            chosenBadge.classList.add('hidden');
+            selectBtn.className =
+              'js-choose-dest-btn w-full py-2.5 px-3 rounded-xl bg-qatar hover:bg-qatarDark active:scale-95 text-white font-extrabold text-[11px] sm:text-xs shadow-md transition-all cursor-pointer';
+            selectBtn.textContent = `Scelgo ${destObj.name}! ✈️`;
+          }
+        });
+      }
+
+      function selectDestination(dest) {
+        if (!dest || dest.isExcludedDecoy) return;
+        chosenDestinationId = dest.id;
+        updateSecretCardsSelectionUI();
+        launchCelebrationFireworks();
+
+        // Aggiorna dinamicamente la Carta d'Imbarco Ponticino Express (con null-check sicuro)
+        if (bpToCode) bpToCode.textContent = dest.airportCode;
+        if (bpToLabel) bpToLabel.textContent = dest.name;
+
+        cardsHelperText.innerHTML =
+          `🎉 <strong>Destinazione confermata: quest'estate si vola ${dest.prepositionPhrase}!</strong> Se sei curiosa, gira pure anche le altre carte rimaste coperte!`;
+
+        chosenBannerHeadline.textContent =
+          `Preparati Dott.ssa ${NOME_LAUREATA}: si vola ${dest.prepositionPhrase} (${dest.airportCode})!`;
+        confirmationBanner.classList.remove('hidden');
+      }
+
+      // Aggiorna il pannello superiore #enigma-status-box in base alla fase dell'enigma
+      function renderEnigmaStatusBanner() {
+        if (enigmaPhase === 'AWAITING_FIRST_PICK') {
+          enigmaStatusBox.className =
+            'max-w-3xl w-full mx-auto mb-5 rounded-2xl bg-white/10 border border-gradGold/50 px-4 py-3.5 sm:px-5 sm:py-4 text-center text-white shadow-lg transition-all';
+          enigmaStatusBox.innerHTML = `
+            <div class="inline-flex items-center gap-2 text-gradGoldSoft text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-1">
+              <span>🧩 Fase 1 dell'Enigma</span>
+            </div>
+            <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+              Tocca una delle <strong>4 carte coperte</strong> qui sotto per bloccare la tua prima scelta (senza ancora girarla)!
+            </p>
+          `;
+          return;
+        }
+
+        if (enigmaPhase === 'AWAITING_MADAGASCAR_CONFIRM' || enigmaPhase === 'REVEALING_MADAGASCAR') {
+          enigmaStatusBox.className =
+            'max-w-3xl w-full mx-auto mb-5 rounded-2xl bg-amber-500/20 border-2 border-amber-400 px-4 py-3.5 sm:px-5 sm:py-4 text-center text-white shadow-lg transition-all';
+          enigmaStatusBox.innerHTML = `
+            <div class="inline-flex items-center gap-2 text-amber-200 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-1">
+              <span>🎩 Hai bloccato la Carta ${initialPickedIndex + 1}...</span>
+            </div>
+            <p class="text-xs sm:text-sm text-white/95 leading-relaxed">
+              Il Banco ha estratto la <strong>Carta ${madagascarIndex + 1}</strong> per svelare ed escludere una meta misteriosa prima della tua scelta finale!
+            </p>
+          `;
+          return;
+        }
+
+        if (enigmaPhase === 'AWAITING_SWITCH_DECISION') {
+          const switchIndices = [0, 1, 2, 3].filter(
+            (idx) => idx !== initialPickedIndex && idx !== madagascarIndex
+          );
+
+          enigmaStatusBox.className =
+            'max-w-3xl w-full mx-auto mb-5 rounded-2xl bg-gradient-to-r from-qatar via-qatarDark to-gradNavy border-2 border-gradGold px-4 py-4 sm:px-6 sm:py-5 text-center text-white shadow-2xl transition-all';
+          enigmaStatusBox.innerHTML = `
+            <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest mb-2">
+              🌴 Carta ${madagascarIndex + 1} svelata: era il Madagascar!
+            </div>
+            <h3 class="font-serif text-lg sm:text-2xl font-extrabold text-gradGoldSoft leading-snug mb-1.5">
+              Colpo di scena! Vuoi tenere la tua carta o cambiare?
+            </h3>
+            <p class="text-xs sm:text-sm text-white/90 leading-relaxed mb-4">
+              Hai puntato sulla <strong>Carta ${initialPickedIndex + 1}</strong>, ma ora restano in gioco solo <strong>altre 2 carte coperte</strong> (Carta ${switchIndices[0] + 1} e Carta ${switchIndices[1] + 1}). Tieni la tua carta o cambi?
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <button type="button"
+                      data-final-pick="${initialPickedIndex}"
+                      class="js-enigma-decision-btn py-2.5 px-4 rounded-xl bg-gradGold hover:bg-gradGoldSoft active:scale-95 text-gradNavy font-extrabold text-xs sm:text-sm shadow-md transition-all cursor-pointer">
+                🔒 Tengo Carta ${initialPickedIndex + 1}
+              </button>
+              <button type="button"
+                      data-final-pick="${switchIndices[0]}"
+                      class="js-enigma-decision-btn py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all cursor-pointer">
+                🔄 Cambio con Carta ${switchIndices[0] + 1}
+              </button>
+              <button type="button"
+                      data-final-pick="${switchIndices[1]}"
+                      class="js-enigma-decision-btn py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all cursor-pointer">
+                🔄 Cambio con Carta ${switchIndices[1] + 1}
+              </button>
+            </div>
+          `;
+
+          enigmaStatusBox.querySelectorAll('.js-enigma-decision-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const targetIdx = Number(btn.getAttribute('data-final-pick'));
+              commitFinalCardChoice(targetIdx);
+            });
+          });
+          return;
+        }
+
+        if (enigmaPhase === 'FINAL_CHOICE_REVEALED') {
+          const didSwitch = finalPickedIndex !== initialPickedIndex;
+          const finalDest = cardSlotAssignments[finalPickedIndex];
+          const unflippedRealIndices = [0, 1, 2, 3].filter((idx) => {
+            const w = secretCardsGrid.querySelector(`[data-card-index="${idx}"]`);
+            return w && !w.classList.contains('flipped');
+          });
+
+          enigmaStatusBox.className =
+            'max-w-3xl w-full mx-auto mb-5 rounded-2xl bg-emerald-950/80 border-2 border-emerald-400/70 px-4 py-3.5 sm:px-5 sm:py-4 text-center text-white shadow-xl transition-all';
+          enigmaStatusBox.innerHTML = `
+            <div class="text-xs sm:text-sm font-bold text-emerald-200 mb-1">
+              ${didSwitch
+                ? `🔄 Hai cambiato dalla Carta ${initialPickedIndex + 1} alla Carta ${finalPickedIndex + 1}!`
+                : `🔒 Sei rimasta fedele alla tua prima scelta (Carta ${finalPickedIndex + 1})!`}
+            </div>
+            <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+              Dietro la tua carta c'era <strong>${finalDest.name}</strong>!
+              ${unflippedRealIndices.length > 0
+                ? 'Se sei curiosa, puoi girare anche le altre carte rimaste coperte e scegliere comunque la meta che preferisci!'
+                : 'Tutte le 4 carte sono state svelate: puoi confermare o cambiare liberamente la tua meta preferita qui sotto!'}
+            </p>
+            ${unflippedRealIndices.length > 0 ? `
+              <button id="reveal-remaining-cards-btn"
+                      type="button"
+                      class="mt-3 inline-flex items-center gap-1.5 py-2 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-gradGoldSoft font-bold text-xs transition-all cursor-pointer">
+                <span>👀 Gira anche le altre ${unflippedRealIndices.length} carte coperte</span>
+              </button>
+            ` : ''}
+          `;
+
+          const revealAllBtn = document.getElementById('reveal-remaining-cards-btn');
+          if (revealAllBtn) {
+            revealAllBtn.addEventListener('click', () => {
+              unflippedRealIndices.forEach((idx, i) => {
+                setTimeout(() => {
+                  const w = secretCardsGrid.querySelector(`[data-card-index="${idx}"]`);
+                  if (w && !w.classList.contains('flipped')) {
+                    w.classList.add('flipped');
+                    const r = w.getBoundingClientRect();
+                    launchBurst(r.left + r.width / 2, r.top + r.height / 2, 40);
+                  }
+                  if (i === unflippedRealIndices.length - 1) {
+                    renderEnigmaStatusBanner();
+                  }
+                }, i * 240);
+              });
+            });
+          }
+        }
+      }
+
+      // Aggiorna i badge e gli inviti sul dorso delle carte ancora coperte durante le fasi dell'enigma
+      function syncCoveredCardFrontsUI() {
+        const allWrappers = secretCardsGrid.querySelectorAll('.flip-card');
+        allWrappers.forEach((wrapper) => {
+          const idx = Number(wrapper.getAttribute('data-card-index'));
+          const cardNumber = idx + 1;
+          const innerEl = wrapper.querySelector('.flip-card-inner');
+          const topRightBadge = wrapper.querySelector('.js-front-top-badge');
+          const centerSymbol = wrapper.querySelector('.js-front-center-symbol');
+          const bottomCta = wrapper.querySelector('.js-front-bottom-cta');
+
+          innerEl.classList.remove('locked-first-pick', 'switch-candidate-glow');
+
+          if (enigmaPhase === 'AWAITING_FIRST_PICK') {
+            topRightBadge.textContent = `Gate 0${cardNumber}`;
+            topRightBadge.className = 'js-front-top-badge text-gradGoldSoft/80 shrink-0';
+            centerSymbol.textContent = '?';
+            bottomCta.textContent = 'Tocca per scegliere ✨';
+            bottomCta.className =
+              'js-front-bottom-cta w-full py-2 px-2.5 rounded-xl bg-white/10 border border-white/15 text-center text-[11px] sm:text-xs font-semibold text-gradGoldSoft tracking-wide';
+            return;
+          }
+
+          if (enigmaPhase === 'AWAITING_MADAGASCAR_CONFIRM' || enigmaPhase === 'REVEALING_MADAGASCAR') {
+            if (idx === initialPickedIndex) {
+              innerEl.classList.add('locked-first-pick');
+              topRightBadge.textContent = '📌 1ª SCELTA';
+              topRightBadge.className = 'js-front-top-badge px-2 py-0.5 rounded-full bg-gradGold text-gradNavy font-extrabold shrink-0';
+              centerSymbol.textContent = '📌';
+              bottomCta.textContent = 'La tua 1ª scelta';
+              bottomCta.className =
+                'js-front-bottom-cta w-full py-2 px-2.5 rounded-xl bg-gradGold text-gradNavy text-center text-[11px] sm:text-xs font-extrabold tracking-wide';
+            } else if (idx === madagascarIndex) {
+              topRightBadge.textContent = '🎩 ESTRATTA';
+              topRightBadge.className = 'js-front-top-badge px-2 py-0.5 rounded-full bg-amber-400 text-gradNavy font-extrabold shrink-0';
+              centerSymbol.textContent = '🌴';
+              bottomCta.textContent = 'Estratta dal Banco...';
+              bottomCta.className =
+                'js-front-bottom-cta w-full py-2 px-2.5 rounded-xl bg-amber-400/20 border border-amber-300/50 text-amber-200 text-center text-[11px] sm:text-xs font-bold tracking-wide';
+            } else {
+              topRightBadge.textContent = `Gate 0${cardNumber}`;
+              topRightBadge.className = 'js-front-top-badge text-gradGoldSoft/80 shrink-0';
+              centerSymbol.textContent = '?';
+              bottomCta.textContent = 'In attesa del Banco...';
+              bottomCta.className =
+                'js-front-bottom-cta w-full py-2 px-2.5 rounded-xl bg-white/10 border border-white/15 text-center text-[11px] sm:text-xs font-semibold text-white/70 tracking-wide';
+            }
+            return;
+          }
+
+          if (enigmaPhase === 'AWAITING_SWITCH_DECISION') {
+            if (idx === initialPickedIndex) {
+              innerEl.classList.add('locked-first-pick');
+              topRightBadge.textContent = '📌 TUA 1ª SCELTA';
+              topRightBadge.className = 'js-front-top-badge px-2 py-0.5 rounded-full bg-gradGold text-gradNavy font-extrabold shrink-0';
+              centerSymbol.textContent = '🔒';
+              bottomCta.textContent = `🔒 Tengo Carta ${cardNumber}`;
+              bottomCta.className =
+                'js-front-bottom-cta w-full py-2 px-2.5 rounded-xl bg-gradGold hover:bg-gradGoldSoft text-gradNavy text-center text-[11px] sm:text-xs font-extrabold tracking-wide shadow';
+            } else if (idx !== madagascarIndex) {
+              innerEl.classList.add('switch-candidate-glow');
+              topRightBadge.textContent = '🔄 CAMBIA QUI';
+              topRightBadge.className = 'js-front-top-badge px-2 py-0.5 rounded-full bg-emerald-400 text-gradNavy font-extrabold shrink-0';
+              centerSymbol.textContent = '🔄';
+              bottomCta.textContent = `🔄 Scelgo Carta ${cardNumber}`;
+              bottomCta.className =
+                'js-front-bottom-cta w-full py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-center text-[11px] sm:text-xs font-extrabold tracking-wide shadow';
+            }
+            return;
+          }
+
+          if (enigmaPhase === 'FINAL_CHOICE_REVEALED') {
+            topRightBadge.textContent = `Gate 0${cardNumber}`;
+            topRightBadge.className = 'js-front-top-badge text-gradGoldSoft/80 shrink-0';
+            centerSymbol.textContent = '👀';
+            bottomCta.textContent = '👀 Tocca per sbirciare ✨';
+            bottomCta.className =
+              'js-front-bottom-cta w-full py-2 px-2.5 rounded-xl bg-white/15 border border-gradGold/40 text-center text-[11px] sm:text-xs font-semibold text-gradGoldSoft tracking-wide';
+          }
+        });
+      }
+
+      // Conferma svelamento (click su SÌ o fine countdown 15s) -> chiude il pop-up, gira il Madagascar e apre Tenere/Cambiare
+      function confirmAndRevealMadagascar() {
+        if (enigmaPhase !== 'AWAITING_MADAGASCAR_CONFIRM') return;
+
+        stopMadagascarCountdown();
+        madagascarYesFillBar.style.width = '100%';
+        madagascarCountdownSecondsEl.textContent = '0';
+
+        enigmaPhase = 'REVEALING_MADAGASCAR';
+        syncCoveredCardFrontsUI();
+        renderEnigmaStatusBanner();
+        closeModal(modalMadagascarPrompt);
+
+        const madagascarWrapper = secretCardsGrid.querySelector(`[data-card-index="${madagascarIndex}"]`);
+        if (madagascarWrapper) {
+          madagascarWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Gira in 3D la carta estratta svelando il Madagascar!
+        setTimeout(() => {
+          if (madagascarWrapper) {
+            madagascarWrapper.classList.add('flipped');
+            const rect = madagascarWrapper.getBoundingClientRect();
+            launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 55);
+          }
+
+          // Una volta completata la rotazione 3D del Madagascar, passa al gioco del Tenere o Cambiare
+          setTimeout(() => {
+            enigmaPhase = 'AWAITING_SWITCH_DECISION';
+            syncCoveredCardFrontsUI();
+            renderEnigmaStatusBanner();
+          }, 780);
+        }, 420);
+      }
+
+      // Avvia il conto alla rovescia di 15s con barra di riempimento progressiva sul pulsante SÌ
+      function startMadagascarCountdown() {
+        stopMadagascarCountdown();
+        madagascarYesFillBar.style.width = '0%';
+        madagascarCountdownSecondsEl.textContent = '15';
+
+        madagascarCountdownStart = performance.now();
+
+        function tick(now) {
+          const elapsed = now - madagascarCountdownStart;
+          const progress = Math.min(elapsed / MADAGASCAR_COUNTDOWN_MS, 1);
+          const remainingSec = Math.max(0, Math.ceil((MADAGASCAR_COUNTDOWN_MS - elapsed) / 1000));
+
+          madagascarCountdownSecondsEl.textContent = String(remainingSec);
+          madagascarYesFillBar.style.width = (progress * 100).toFixed(2) + '%';
+
+          if (progress >= 1) {
+            confirmAndRevealMadagascar();
+            return;
+          }
+          madagascarCountdownRafId = requestAnimationFrame(tick);
+        }
+
+        madagascarCountdownRafId = requestAnimationFrame(tick);
+      }
+
+      madagascarConfirmYesBtn.addEventListener('click', confirmAndRevealMadagascar);
+
+      // Fase 1 -> Pop-up di estrazione: Elisabetta tocca la sua prima carta e si apre il pop-up col countdown su SÌ!
+      function handleFirstCardPick(pickedIdx) {
+        if (enigmaPhase !== 'AWAITING_FIRST_PICK') return;
+
+        initialPickedIndex = pickedIdx;
+        enigmaPhase = 'AWAITING_MADAGASCAR_CONFIRM';
+
+        // Sceglie casualmente una delle ALTRE 3 carte non scelte per mostrarvi il Madagascar di default
+        const otherIndices = [0, 1, 2, 3].filter((i) => i !== pickedIdx);
+        madagascarIndex = otherIndices[Math.floor(Math.random() * otherIndices.length)];
+
+        // Mescola casualmente le 3 destinazioni vere (Kenya, Zanzibar, Bali) nei 3 slot rimanenti
+        const remainingRealSlots = [0, 1, 2, 3].filter((i) => i !== madagascarIndex);
+        const shuffledReals = shuffleArray(realDestinations);
+
+        cardSlotAssignments[madagascarIndex] = madagascarDecoyDestination;
+        remainingRealSlots.forEach((slotIdx, i) => {
+          cardSlotAssignments[slotIdx] = shuffledReals[i];
+        });
+
+        // Popola tutte e 4 le facce posteriori mentre le carte sono ancora coperte
+        for (let i = 0; i < 4; i++) {
+          populateCardBackFace(i, cardSlotAssignments[i]);
+        }
+
+        // Aggiorna i riferimenti dinamici nel pop-up prima di aprirlo
+        const pickedLabel = `Carta ${initialPickedIndex + 1}`;
+        const targetLabel = `Carta ${madagascarIndex + 1}`;
+        madagascarPickedCardLabel.textContent = pickedLabel;
+        madagascarPickedCardInline.textContent = pickedLabel;
+        madagascarTargetCardInline.textContent = targetLabel;
+
+        syncCoveredCardFrontsUI();
+        renderEnigmaStatusBanner();
+
+        // Apre il pop-up di avviso estrazione con countdown sul pulsante SÌ
+        setTimeout(() => {
+          openModal(modalMadagascarPrompt);
+          startMadagascarCountdown();
+        }, 240);
+      }
+
+      // Fase 2 -> Fase 3: Elisabetta decide se tenere la sua carta o cambiare con una delle 2 carte coperte rimanenti
+      function commitFinalCardChoice(chosenIdx) {
+        if (enigmaPhase !== 'AWAITING_SWITCH_DECISION') return;
+        if (chosenIdx === madagascarIndex) return;
+
+        finalPickedIndex = chosenIdx;
+        enigmaPhase = 'FINAL_CHOICE_REVEALED';
+        syncCoveredCardFrontsUI();
+
+        const finalWrapper = secretCardsGrid.querySelector(`[data-card-index="${chosenIdx}"]`);
+        if (finalWrapper && !finalWrapper.classList.contains('flipped')) {
+          finalWrapper.classList.add('flipped');
+        }
+
+        const chosenDest = cardSlotAssignments[chosenIdx];
+        selectDestination(chosenDest);
+        renderEnigmaStatusBanner();
+
+        setTimeout(() => {
+          confirmationBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 420);
+      }
+
+      function renderSecretCards() {
+        secretCardsGrid.innerHTML = '';
+
+        for (let index = 0; index < 4; index++) {
+          const cardNumber = index + 1;
+          const cardWrapper = document.createElement('div');
+          cardWrapper.className =
+            'flip-card perspective-1000 h-[365px] sm:h-[435px] w-full cursor-pointer select-none';
+          cardWrapper.setAttribute('data-card-index', String(index));
+          cardWrapper.setAttribute('role', 'button');
+          cardWrapper.setAttribute('tabindex', '0');
+          cardWrapper.setAttribute('aria-label', 'Carta Segreta ' + cardNumber);
+
+          cardWrapper.innerHTML = `
+            <div class="flip-card-inner rounded-2xl shadow-2xl">
+
+              <!-- DORSO COPERTO ELEGANTE STILE PONTICINO EXPRESS -->
+              <div class="flip-card-front bg-gradient-to-br from-qatar via-qatarDark to-gradNavy p-3.5 sm:p-5 flex flex-col items-center justify-between border-2 border-gradGold/70 text-white">
+                <div class="w-full flex items-center justify-between text-[9px] sm:text-[10px] uppercase tracking-[0.15em] font-bold gap-1">
+                  <span class="text-gradGoldSoft/80 truncate">Ponticino Express</span>
+                  <span class="js-front-top-badge text-gradGoldSoft/80 shrink-0">Gate 0${cardNumber}</span>
+                </div>
+
+                <div class="relative flex flex-col items-center my-auto">
+                  <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-white/5 border-2 border-dashed border-gradGold flex items-center justify-center mb-2.5 sm:mb-4 shadow-inner">
+                    <span class="js-front-center-symbol font-serif text-3xl sm:text-5xl font-extrabold text-gradGold drop-shadow">?</span>
+                  </div>
+                  <div class="inline-flex items-center gap-1 text-gradGoldSoft text-xs sm:text-sm font-semibold text-center">
+                    <span>✈️</span>
+                    <span class="font-serif text-base sm:text-xl font-bold text-white">Carta ${cardNumber}</span>
+                  </div>
+                </div>
+
+                <div class="js-front-bottom-cta w-full py-2 px-2.5 rounded-xl bg-white/10 border border-white/15 text-center text-[11px] sm:text-xs font-semibold text-gradGoldSoft tracking-wide">
+                  Tocca per scegliere ✨
+                </div>
+              </div>
+
+              <!-- FRONTE RIVELATO (popolato dinamicamente al 1° tocco così il Madagascar non è mai la 1ª carta scelta!) -->
+              <div class="flip-card-back flip-card-revealed bg-white flex flex-col border-2 border-gradGold cursor-default">
+              </div>
+
+            </div>
+          `;
+
+          function handleCardInteraction() {
+            // Fase 1: blocca la prima carta scelta senza girarla e apre il pop-up di estrazione con countdown
+            if (enigmaPhase === 'AWAITING_FIRST_PICK') {
+              handleFirstCardPick(index);
+              return;
+            }
+
+            // Fase 2: toccando la propria 1ª carta la mantiene, toccando una delle 2 rimanenti cambia scelta
+            if (enigmaPhase === 'AWAITING_SWITCH_DECISION') {
+              if (index === madagascarIndex) return;
+              commitFinalCardChoice(index);
+              return;
+            }
+
+            // Fase 3: dopo la scelta finale, Elisabetta può girare anche le altre 2 carte coperte per curiosità
+            if (enigmaPhase === 'FINAL_CHOICE_REVEALED') {
+              if (!cardWrapper.classList.contains('flipped')) {
+                cardWrapper.classList.add('flipped');
+                const rect = cardWrapper.getBoundingClientRect();
+                launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 45);
+                renderEnigmaStatusBanner();
+              }
+            }
+          }
+
+          cardWrapper.addEventListener('click', handleCardInteraction);
+          cardWrapper.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleCardInteraction();
+            }
+          });
+
+          secretCardsGrid.appendChild(cardWrapper);
+        }
+
+        renderEnigmaStatusBanner();
+      }
+
+      // Inizializzazione iniziale
+      renderSecretCards();
+      drawFortuneWheel();
+    })();
+  </script>
+</body>
+</html>
