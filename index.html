@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Congratulazioni Dottoressa! 🎓✨</title>
 
-  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Space Mono (per stile biglietto aereo) -->
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Space Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -394,30 +394,30 @@
         </p>
       </article>
 
-      <!-- Card 4: L'inizio di una nuova avventura -->
+      <!-- Card 4: L'inizio di un nuovo capitolo -->
       <article class="reveal-card bg-gradient-to-br from-qatar to-qatarDark text-white rounded-3xl p-6 shadow-lg">
         <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl mb-4">
-          🌍
+          🥂
         </div>
         <h2 class="font-serif text-2xl font-bold mb-2">
-          L'inizio di una nuova avventura
+          L'inizio di un nuovo capitolo
         </h2>
         <p class="text-sm text-white/90 leading-relaxed">
-          Adesso è tempo di chiudere i libri e aprire un libretto un po' più piccolo. Continua a scorrere ancora un istante: c'è qualcosa di molto speciale pronto per te...
+          Adesso è tempo di mettere da parte gli appunti e godersi finalmente i festeggiamenti. Continua a scorrere ancora un istante: c'è qualcosa di molto speciale pensato solo per te...
         </p>
       </article>
 
     </section>
 
-    <!-- TRIGGER DI FINE PAGINA + PULSANTE DI RIAPERTURA -->
+    <!-- BOX FINALE: APERTURA MANUALE DELLA SORPRESA -->
     <section id="surprise-trigger" class="mt-14 pt-8 pb-6 text-center">
       <div class="reveal-card bg-white rounded-3xl p-7 border-2 border-dashed border-gradGold shadow-sm">
-        <div class="text-4xl mb-3">✈️✨</div>
+        <div class="text-4xl mb-3">🎁✨</div>
         <h3 class="font-serif text-2xl font-bold text-gradNavy mb-2">
           Pronta per il regalo, Dottoressa?
         </h3>
         <p class="text-sm text-gradNavy/70 mb-6">
-          Se hai chiuso la finestra della sorpresa o vuoi rivedere il tuo regalo di laurea, premi il pulsante qui sotto.
+          Sei arrivata in fondo al percorso! Premi il pulsante qui sotto quando sei pronta per scoprire la tua sorpresa di laurea.
         </p>
         <button id="reopen-surprise-btn"
                 type="button"
@@ -430,14 +430,14 @@
   </main>
 
   <!-- =========================================================
-       2. PRIMO POP-UP: CARTA D'IMBARCO QATAR AIRWAYS
-       (NESSUN TITOLO "HAI VINTO UN VIAGGIO" IN ALTO)
+       POP-UP FINALE: CARTA D'IMBARCO PONTICINO EXPRESS (z-[85])
+       (APPARE SOLTANTO ALLA FINE DI TUTTI I GIOCHI DOPO LA CONFERMA!)
        ========================================================= -->
   <div id="modal-boarding-pass"
-       class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/80 backdrop-blur-sm"
+       class="modal-backdrop fixed inset-0 z-[85] flex items-center justify-center p-4 bg-gray-900/85 backdrop-blur-sm"
        role="dialog"
        aria-modal="true"
-       aria-label="Carta d'imbarco Qatar Airways">
+       aria-label="Carta d'imbarco Ponticino Express">
 
     <div class="modal-card relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl">
 
@@ -532,6 +532,7 @@
               <div id="bp-to-code" class="font-mono text-3xl sm:text-4xl font-bold text-qatar leading-none">
                 ???
               </div>
+              <div id="bp-to-label" class="text-[11px] text-qatar/80 mt-1 font-bold"></div>
             </div>
           </div>
 
@@ -602,13 +603,20 @@
             </span>
           </div>
 
-          <!-- Pulsante principale: Accetto il regalo! -->
-          <button id="accept-gift-btn"
-                  type="button"
-                  class="w-full py-4 px-6 rounded-2xl bg-qatar hover:bg-qatarDark active:scale-[0.98] text-white font-bold text-base shadow-xl shadow-qatar/30 flex items-center justify-center gap-2 transition-all cursor-pointer">
-            <span>Accetto il regalo!</span>
-            <span>✈️</span>
-          </button>
+          <!-- Pulsanti finali sulla Carta d'Imbarco svelata alla fine di tutti i giochi -->
+          <div class="space-y-2.5">
+            <button id="accept-gift-btn"
+                    type="button"
+                    class="w-full py-4 px-6 rounded-2xl bg-qatar hover:bg-qatarDark active:scale-[0.98] text-white font-bold text-base shadow-xl shadow-qatar/30 flex items-center justify-center gap-2 transition-all cursor-pointer">
+              <span id="boarding-cta-label">Prepara le valigie, Dottoressa!</span>
+              <span id="boarding-cta-icon">🎉✈️</span>
+            </button>
+            <button id="back-to-cards-from-boarding-btn"
+                    type="button"
+                    class="w-full py-2.5 px-4 rounded-xl bg-gray-200/80 hover:bg-gray-300/80 text-gradNavy font-bold text-xs transition-colors cursor-pointer">
+              🃏 Rivedi le 4 Carte (o cambia meta)
+            </button>
+          </div>
         </div>
 
       </div>
@@ -616,7 +624,8 @@
   </div>
 
   <!-- =========================================================
-       3. SECONDO POP-UP: CONFERMA CON COUNTDOWN 30s E BARRA SUL "NO"
+       2. PRIMO POP-UP (ALL'APERTURA DELLA SORPRESA):
+          CONFERMA A SCATOLA CHIUSA CON COUNTDOWN 30s E BARRA SUL "NO"
        ========================================================= -->
   <div id="modal-confirm"
        class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/85 backdrop-blur-sm"
@@ -639,7 +648,7 @@
         </h2>
 
         <p class="text-sm text-gradNavy/75 mb-6">
-          Attenzione Dottoressa <span class="js-graduate-name font-semibold">Elisabetta</span>: la decisione è irrevocabile e il gate sta per chiudere!
+          Attenzione Dottoressa <span class="js-graduate-name font-semibold">Elisabetta</span>: la scelta è a scatola chiusa ed è irrevocabile... il tempo sta per scadere!
         </p>
 
         <!-- Scelte: SÌ e NO (con barra di riempimento progressiva sul NO) -->
@@ -669,19 +678,19 @@
         <!-- Reminder / Clausola ufficiale sotto i pulsanti -->
         <div class="bg-amber-50 border border-amber-300/80 rounded-2xl p-3.5 text-left">
           <p class="text-[11px] sm:text-xs text-amber-950 leading-relaxed">
-            <strong>⚠️ AVVISO UFFICIALE DI IMBARCO:</strong> Se il regalo non viene accettato entro lo scadere dei 30 secondi (o in caso di selezione su "NO"), il biglietto sarà immediatamente destinato a <strong>persone terze</strong> e si perderà definitivamente ogni diritto a riscattare il regalo.
+            <strong>⚠️ CLAUSOLA UFFICIALE DI LAUREA:</strong> Se il regalo non viene accettato entro lo scadere dei 30 secondi (o in caso di selezione su "NO"), la sorpresa sarà immediatamente destinata a <strong>persone terze</strong> e si perderà definitivamente ogni diritto a riscattare il regalo.
           </p>
         </div>
       </div>
 
       <!-- STATO B: Caso limite se preme NO o scadono i 30 secondi -->
       <div id="confirm-expired-view" class="hidden py-3">
-        <div class="text-5xl mb-3">😱✈️</div>
+        <div class="text-5xl mb-3">😱🎁</div>
         <h3 class="font-serif text-2xl font-extrabold text-qatar mb-2">
           Ehi! Fermati subito!
         </h3>
         <p class="text-sm text-gradNavy/80 leading-relaxed mb-6">
-          Stavi davvero per cedere il tuo regalo a persone terze?! Per fortuna sei la festeggiata: ti concedo un'ultima chance prima che il gate chiuda davvero!
+          Stavi davvero per cedere il tuo regalo di laurea a persone terze?! Per fortuna sei la festeggiata: ti concedo un'ultima chance prima che il tempo scada davvero!
         </p>
         <button id="retry-confirm-btn"
                 type="button"
@@ -704,13 +713,15 @@
 
     <div class="min-h-full w-full max-w-4xl mx-auto px-4 py-6 sm:py-10 flex flex-col">
 
-      <!-- Topbar: Biglietto e Chiusura -->
+      <!-- Topbar: Biglietto (nascosto finché non viene sbloccato alla fine) e Chiusura -->
       <div class="flex items-center justify-between gap-2 mb-4">
-        <button id="view-boarding-from-wheel-btn"
-                type="button"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-gradGoldSoft text-xs font-semibold transition-colors cursor-pointer">
-          <span>🎫 Vedi Biglietto</span>
-        </button>
+        <div>
+          <button id="view-boarding-from-wheel-btn"
+                  type="button"
+                  class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-gradGoldSoft text-xs font-semibold transition-colors cursor-pointer">
+            <span>🎫 Vedi Biglietto</span>
+          </button>
+        </div>
 
         <button id="close-wheel-modal-btn"
                 type="button"
@@ -722,16 +733,16 @@
       <!-- Corpo Centrale Ruota -->
       <div class="flex-1 flex flex-col items-center justify-center my-auto py-2">
 
-        <!-- Intestazione Ruota -->
+        <!-- Intestazione Ruota (zero spoiler sul viaggio) -->
         <div class="text-center max-w-lg mx-auto mb-4">
           <span class="inline-block px-3.5 py-1 rounded-full bg-gradGold/20 border border-gradGold/40 text-gradGoldSoft text-[11px] font-bold uppercase tracking-widest mb-2.5">
-            ✨ Check-in Confermato • Dott.ssa <span class="js-graduate-name">Elisabetta</span> ✨
+            ✨ Sorpresa Sbloccata • Dott.ssa <span class="js-graduate-name">Elisabetta</span> ✨
           </span>
           <h2 id="wheel-main-title" class="font-serif text-2xl sm:text-4xl font-extrabold text-white leading-tight mb-1.5">
             La Ruota della Fortuna!
           </h2>
           <p id="wheel-subtitle-text" class="text-xs sm:text-sm text-white/75 leading-relaxed">
-            Gira la ruota per sfidare la sorte tra bonus di laurea, imprevisti di volo e carte misteriose!
+            Gira la ruota per sfidare la sorte tra bonus di laurea, imprevisti assurdi e prove misteriose!
           </p>
         </div>
 
@@ -824,8 +835,8 @@
           </button>
           <button id="view-boarding-from-cards-btn"
                   type="button"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-gradGoldSoft text-xs font-semibold transition-colors cursor-pointer">
-            <span>🎫 Carta d'Imbarco</span>
+                  class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-gradGoldSoft text-xs font-semibold transition-colors cursor-pointer">
+            <span>🎫 Vedi Biglietto</span>
           </button>
         </div>
 
@@ -879,7 +890,7 @@
           <button id="open-updated-boarding-pass-btn"
                   type="button"
                   class="shrink-0 py-3 px-4 rounded-2xl bg-gradGold hover:bg-gradGoldSoft active:scale-95 text-gradNavy font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all cursor-pointer">
-            🎫 Vedi la tua Carta d'Imbarco aggiornata
+            🎫 Rivedi il tuo Biglietto
           </button>
         </div>
       </div>
@@ -923,7 +934,7 @@
       <!-- Badge teatrale Mossa del Banco -->
       <div class="mb-2">
         <span class="inline-block px-3 py-1 rounded-full bg-gradGold/25 border border-gradGold/60 text-gradNavy text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest">
-          🎩🌴 MOSSA DEL BANCO • PONTICINO EXPRESS
+          🎩✨ MOSSA DEL BANCO • ENIGMA DI LAUREA
         </span>
       </div>
 
@@ -932,13 +943,13 @@
         Hai bloccato la <span id="madagascar-picked-card-label" class="text-qatar">Carta 1</span>... ma attenzione!
       </h3>
 
-      <!-- Spiegazione senza spoilerare il nome "Madagascar" prima del flip -->
+      <!-- Spiegazione senza spoilerare il viaggio né il nome "Madagascar" prima del flip -->
       <p class="text-xs sm:text-sm text-gradNavy/80 leading-relaxed mb-3">
-        Prima di aprire la tua <strong id="madagascar-picked-card-inline" class="text-gradNavy">Carta 1</strong>, il Banco ha estratto d'ufficio la <strong id="madagascar-target-card-inline" class="text-qatar">Carta 2</strong> per svelare subito ed escludere dal gioco una delle destinazioni coperte!
+        Prima di aprire la tua <strong id="madagascar-picked-card-inline" class="text-gradNavy">Carta 1</strong>, il Banco ha estratto d'ufficio la <strong id="madagascar-target-card-inline" class="text-qatar">Carta 2</strong> per svelare subito ed escludere dal gioco una delle opzioni coperte!
       </p>
 
       <p class="text-sm sm:text-base font-extrabold text-gradNavy mb-5">
-        Vuoi procedere e svelare subito la meta misteriosa esclusa dal banco?
+        Vuoi procedere e svelare subito la carta misteriosa esclusa dal banco?
       </p>
 
       <!-- Bottone singolo SÌ con barra di riempimento progressiva (15s) -->
@@ -949,11 +960,136 @@
               class="absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-500 pointer-events-none"
               style="width: 0%;"></span>
         <span class="relative z-10 flex items-center justify-center gap-2 drop-shadow-sm">
-          <span>SÌ, SVELA LA META MISTERIOSA!</span>
+          <span>SÌ, SVELA LA CARTA MISTERIOSA!</span>
           <span>✨</span>
         </span>
       </button>
 
+    </div>
+  </div>
+
+  <!-- =========================================================
+       8. ULTIMA SCHEDA: CONGRATULAZIONI FINALI PER LA VITTORIA DEL REGALO (z-[88])
+          Si apre premendo "Prepara le valigie, Dottoressa!" sul biglietto finale
+       ========================================================= -->
+  <div id="modal-final-congrats"
+       class="modal-backdrop fixed inset-0 z-[88] overflow-y-auto bg-gradient-to-br from-gradNavy/95 via-qatarDark/95 to-qatar/95 backdrop-blur-md"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="final-congrats-title">
+
+    <div class="min-h-full w-full flex items-center justify-center p-4 sm:p-6">
+      <div class="modal-card relative w-full max-w-lg rounded-3xl bg-gradCream border-2 border-gradGold shadow-2xl overflow-hidden text-center">
+
+        <!-- Header celebrativo Bordeaux & Oro -->
+        <div class="bg-gradient-to-r from-qatarDark via-qatar to-qatarDark text-white px-5 pt-6 pb-5 relative overflow-hidden">
+          <div class="absolute -top-10 -left-10 w-32 h-32 rounded-full bg-gradGold/15 blur-2xl pointer-events-none"></div>
+          <div class="absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-gradGold/15 blur-2xl pointer-events-none"></div>
+
+          <!-- Pulsante chiusura in alto a destra -->
+          <button id="close-final-congrats-btn"
+                  type="button"
+                  aria-label="Chiudi congratulazioni finali"
+                  class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-sm font-bold transition-colors cursor-pointer">
+            ✕
+          </button>
+
+          <!-- Trofeo animato -->
+          <div class="laurel-float w-20 h-20 mx-auto rounded-full bg-gradGold/20 border-2 border-gradGold flex items-center justify-center text-4xl mb-3 shadow-lg">
+            🏆
+          </div>
+
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gradGold text-gradNavy text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest mb-2.5 shadow">
+            ✨ Vittoria Ufficiale • Regalo Conquistato ✨
+          </span>
+
+          <h2 id="final-congrats-title" class="font-serif text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+            Congratulazioni<br>
+            <span class="text-gradGoldSoft italic">Dottoressa <span class="js-graduate-name">Elisabetta</span>!</span>
+          </h2>
+        </div>
+
+        <!-- Striscia dorata -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-gradGold via-gradGoldSoft to-gradGold"></div>
+
+        <!-- Corpo della scheda finale -->
+        <div class="p-5 sm:p-6 space-y-4">
+
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-600/10 border border-emerald-600/30 text-emerald-800 text-xs font-extrabold uppercase tracking-wider">
+            <span>🎉 Hai ufficialmente vinto il tuo Regalo di Laurea!</span>
+          </div>
+
+          <!-- Box riepilogo con foto della destinazione vinta -->
+          <div class="rounded-2xl overflow-hidden border-2 border-gradGold/60 shadow-md bg-white">
+            <div id="final-dest-hero-box"
+                 class="relative h-36 sm:h-44 w-full overflow-hidden"
+                 style="background: linear-gradient(135deg, #5C0632 0%, #1B2A4A 100%);">
+              <img id="final-dest-img"
+                   src="https://placehold.co/800x520/5C0632/F3E5AB?text=Ponticino+Express"
+                   alt="Destinazione scelta"
+                   class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gradGold text-gradNavy text-[10px] font-extrabold uppercase tracking-wider shadow">
+                ✈️ Volo <span id="final-dest-code">VIP</span> • Ponticino Express
+              </div>
+
+              <div class="absolute bottom-3 left-4 right-4 text-left text-white">
+                <div id="final-dest-tagline" class="text-[10px] uppercase tracking-widest text-gradGoldSoft font-bold">
+                  Destinazione Confermata
+                </div>
+                <div id="final-dest-headline" class="font-serif text-xl sm:text-2xl font-extrabold leading-tight">
+                  Quest'estate si parte!
+                </div>
+              </div>
+            </div>
+
+            <!-- Pillole riepilogative divertenti -->
+            <div class="grid grid-cols-3 gap-2 p-3 bg-white text-center border-t border-gradGold/25">
+              <div class="bg-gradCream rounded-xl p-2 border border-gradGold/20">
+                <div class="text-xs sm:text-sm font-extrabold text-gradNavy">☀️ Estate</div>
+                <div class="text-[10px] text-gray-500 font-medium">Partenza</div>
+              </div>
+              <div class="bg-gradCream rounded-xl p-2 border border-gradGold/20">
+                <div class="text-xs sm:text-sm font-extrabold text-qatar">❤️ Con me</div>
+                <div class="text-[10px] text-gray-500 font-medium">Posto VIP</div>
+              </div>
+              <div class="bg-gradCream rounded-xl p-2 border border-gradGold/20">
+                <div class="text-xs sm:text-sm font-extrabold text-emerald-700">🧳 Bagaglio incluso!</div>
+                <div class="text-[10px] text-gray-500 font-medium">Altro che 2 kg</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dedica conclusiva -->
+          <p class="text-xs sm:text-sm text-gradNavy/85 leading-relaxed px-1">
+            Hai superato tre intensi anni di studio, la Ruota della Fortuna, lo spavento del regalo revocato e persino l'Enigma finale. Adesso chiudi davvero tutti i libri e prepara il passaporto: <strong>te lo sei meritato tutto, Dottoressa!</strong> ❤️🥂
+          </p>
+
+          <!-- Pulsanti finali -->
+          <div class="pt-1 space-y-2.5">
+            <button id="final-celebrate-confetti-btn"
+                    type="button"
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gradGold via-amber-300 to-gradGold hover:brightness-105 active:scale-[0.98] text-gradNavy font-extrabold text-base shadow-xl shadow-gradGold/25 border border-gradGold transition-all cursor-pointer">
+              🎉 Festeggia la vittoria!
+            </button>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button id="final-back-to-ticket-btn"
+                      type="button"
+                      class="py-2.5 px-3 rounded-xl bg-qatar/10 hover:bg-qatar/20 text-qatar font-bold text-xs transition-colors cursor-pointer">
+                🎫 Rivedi Biglietto
+              </button>
+              <button id="final-back-to-home-btn"
+                      type="button"
+                      class="py-2.5 px-3 rounded-xl bg-gray-200/80 hover:bg-gray-300/80 text-gradNavy font-bold text-xs transition-colors cursor-pointer">
+                🎓 Pagina Iniziale
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1108,6 +1244,7 @@
       const modalSecretCards = document.getElementById('modal-secret-cards');
       const modalWheelOutcome = document.getElementById('modal-wheel-outcome');
       const modalMadagascarPrompt = document.getElementById('modal-madagascar-prompt');
+      const modalFinalCongrats = document.getElementById('modal-final-congrats');
 
       const reopenSurpriseBtn = document.getElementById('reopen-surprise-btn');
       const closeBoardingBtn = document.getElementById('close-boarding-btn');
@@ -1130,11 +1267,22 @@
       const viewBoardingFromCardsBtn = document.getElementById('view-boarding-from-cards-btn');
       const openUpdatedBoardingPassBtn = document.getElementById('open-updated-boarding-pass-btn');
 
-      const surpriseTrigger = document.getElementById('surprise-trigger');
+      const backToCardsFromBoardingBtn = document.getElementById('back-to-cards-from-boarding-btn');
+      const closeFinalCongratsBtn = document.getElementById('close-final-congrats-btn');
+      const finalCelebrateConfettiBtn = document.getElementById('final-celebrate-confetti-btn');
+      const finalBackToTicketBtn = document.getElementById('final-back-to-ticket-btn');
+      const finalBackToHomeBtn = document.getElementById('final-back-to-home-btn');
 
-      let hasAutoOpenedBoarding = false;
+      const finalDestHeroBox = document.getElementById('final-dest-hero-box');
+      const finalDestImg = document.getElementById('final-dest-img');
+      const finalDestCode = document.getElementById('final-dest-code');
+      const finalDestTagline = document.getElementById('final-dest-tagline');
+      const finalDestHeadline = document.getElementById('final-dest-headline');
+
       let hasAcceptedConfirm = false;
       let hasUnlockedSecretCards = false;
+      let hasUnlockedBoardingPass = false;
+      let hasOpenedFinalCongrats = false;
 
       // Utility blocco/sblocco scroll pagina sottostante
       function syncBodyLock() {
@@ -1144,7 +1292,8 @@
           modalWheel.classList.contains('open') ||
           modalSecretCards.classList.contains('open') ||
           modalWheelOutcome.classList.contains('open') ||
-          modalMadagascarPrompt.classList.contains('open');
+          modalMadagascarPrompt.classList.contains('open') ||
+          modalFinalCongrats.classList.contains('open');
         document.body.style.overflow = anyOpen ? 'hidden' : '';
       }
 
@@ -1158,32 +1307,25 @@
         syncBodyLock();
       }
 
-      // Apertura automatica del PRIMO POP-UP arrivando in fondo allo scroll
-      const bottomObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAutoOpenedBoarding) {
-            hasAutoOpenedBoarding = true;
-            launchBurst(width / 2, height * 0.42, 85);
-            setTimeout(() => openModal(modalBoarding), 380);
-          }
-        });
-      }, { threshold: 0.55 });
-
-      bottomObserver.observe(surpriseTrigger);
-
-      // Pulsante "Apri la tua sorpresa 🎁" in fondo alla pagina
+      // NESSUNA APERTURA AUTOMATICA ALLO SCROLL:
+      // La festeggiata arriva in fondo e preme "Apri la tua sorpresa 🎁"
       reopenSurpriseBtn.addEventListener('click', () => {
-        if (hasUnlockedSecretCards) {
+        if (!hasAcceptedConfirm) {
+          openModal(modalConfirm);
+          startConfirmationCountdown();
+        } else if (hasOpenedFinalCongrats) {
+          openModal(modalFinalCongrats);
+        } else if (hasUnlockedBoardingPass) {
+          openModal(modalBoarding);
+        } else if (hasUnlockedSecretCards) {
           openModal(modalSecretCards);
-        } else if (hasAcceptedConfirm) {
+        } else {
           openModal(modalWheel);
           drawFortuneWheel();
-        } else {
-          openModal(modalBoarding);
         }
       });
 
-      // Chiusura primo pop-up (X o tap sullo sfondo)
+      // Chiusura carta d'imbarco finale (X o tap sullo sfondo)
       closeBoardingBtn.addEventListener('click', () => closeModal(modalBoarding));
       modalBoarding.addEventListener('click', (e) => {
         if (e.target === modalBoarding) closeModal(modalBoarding);
@@ -1191,6 +1333,7 @@
 
       /* ---------------------------------------------------------
          LOGICA COUNTDOWN 30 SECONDI CON BARRA DI RIEMPIMENTO SUL "NO"
+         (PRIMO POP-UP A SCATOLA CHIUSA)
          --------------------------------------------------------- */
       const COUNTDOWN_DURATION_MS = 30000; // 30 secondi esatti
       let countdownRafId = null;
@@ -1238,22 +1381,6 @@
         countdownRafId = requestAnimationFrame(tick);
       }
 
-      // Click su "Accetto il regalo!" -> va alle carte se già sbloccate, alla ruota se già confermato, o al countdown
-      acceptGiftBtn.addEventListener('click', () => {
-        closeModal(modalBoarding);
-        setTimeout(() => {
-          if (hasUnlockedSecretCards) {
-            openModal(modalSecretCards);
-          } else if (hasAcceptedConfirm) {
-            openModal(modalWheel);
-            drawFortuneWheel();
-          } else {
-            openModal(modalConfirm);
-            startConfirmationCountdown();
-          }
-        }, 220);
-      });
-
       // Click su "NO" -> mostra messaggio scherzoso con possibilità di riprovare
       confirmNoBtn.addEventListener('click', () => {
         triggerExpiredOrNoState();
@@ -1264,7 +1391,7 @@
         startConfirmationCountdown();
       });
 
-      // Click su "SÌ" -> ferma il countdown, esplodono coriandoli e apre la Ruota della Fortuna
+      // Click su "SÌ" nel pop-up col timer -> apre direttamente la Ruota della Fortuna (nessun biglietto mostrato ora!)
       confirmYesBtn.addEventListener('click', () => {
         stopCountdown();
         hasAcceptedConfirm = true;
@@ -1276,6 +1403,51 @@
           drawFortuneWheel();
         }, 240);
       });
+
+      // Click su "Prepara le valigie, Dottoressa!" -> apre l'ultima scheda di congratulazioni finali per la vittoria del regalo!
+      acceptGiftBtn.addEventListener('click', () => {
+        hasOpenedFinalCongrats = true;
+        closeModal(modalBoarding);
+        setTimeout(() => {
+          openModal(modalFinalCongrats);
+          launchCelebrationFireworks();
+          setTimeout(launchCelebrationFireworks, 380);
+        }, 200);
+      });
+
+      // Pulsanti di interazione e chiusura dell'ultima scheda di congratulazioni finali
+      if (finalCelebrateConfettiBtn) {
+        finalCelebrateConfettiBtn.addEventListener('click', () => {
+          launchCelebrationFireworks();
+        });
+      }
+      if (finalBackToTicketBtn) {
+        finalBackToTicketBtn.addEventListener('click', () => {
+          closeModal(modalFinalCongrats);
+          setTimeout(() => openModal(modalBoarding), 180);
+        });
+      }
+      if (finalBackToHomeBtn) {
+        finalBackToHomeBtn.addEventListener('click', () => {
+          closeModal(modalFinalCongrats);
+        });
+      }
+      if (closeFinalCongratsBtn) {
+        closeFinalCongratsBtn.addEventListener('click', () => {
+          closeModal(modalFinalCongrats);
+        });
+      }
+      modalFinalCongrats.addEventListener('click', (e) => {
+        if (e.target === modalFinalCongrats) closeModal(modalFinalCongrats);
+      });
+
+      // Click su "Rivedi le 4 Carte (o cambia meta)" dalla Carta d'Imbarco finale
+      if (backToCardsFromBoardingBtn) {
+        backToCardsFromBoardingBtn.addEventListener('click', () => {
+          closeModal(modalBoarding);
+          setTimeout(() => openModal(modalSecretCards), 180);
+        });
+      }
 
       closeWheelModalBtn.addEventListener('click', () => closeModal(modalWheel));
       closeCardsModalBtn.addEventListener('click', () => closeModal(modalSecretCards));
@@ -1297,14 +1469,14 @@
          4. RUOTA DELLA FORTUNA SENZA NOMI DESTINAZIONI + FIX PIOLO
          ========================================================= */
 
-      // 8 Spicchi da 45° ciascuno — NESSUN NOME DI DESTINAZIONE SULLA RUOTA!
+      // 8 Spicchi da 45° ciascuno — ZERO SPOILER SUL VIAGGIO O SUL BAGAGLIO!
       const WHEEL_SEGMENTS = [
         {
           index: 0,
-          icon: '🌴',
-          line1: 'META',
-          line2: 'SEGRETA',
-          shortBadge: '🌴 Meta Segreta',
+          icon: '🎁',
+          line1: 'PREMIO',
+          line2: 'SEGRETO',
+          shortBadge: '🎁 Premio Segreto',
           bgColor: '#0E7490',
           textColor: '#FFFFFF',
           isGoldJackpot: false
@@ -1321,10 +1493,10 @@
         },
         {
           index: 2,
-          icon: '🏝️',
-          line1: 'ISOLA',
+          icon: '📦',
+          line1: 'SCATOLA',
           line2: '???',
-          shortBadge: '🏝️ Isola ???',
+          shortBadge: '📦 Scatola ???',
           bgColor: '#1B2A4A',
           textColor: '#FFFFFF',
           isGoldJackpot: false
@@ -1341,30 +1513,30 @@
         },
         {
           index: 4,
-          icon: '✈️',
-          line1: 'VOLO',
+          icon: '🎲',
+          line1: 'REGALO',
           line2: 'AL BUIO',
-          shortBadge: '✈️ Volo al Buio',
+          shortBadge: '🎲 Regalo al Buio',
           bgColor: '#5C0632',
           textColor: '#F3E5AB',
           isGoldJackpot: false
         },
         {
           index: 5,
-          icon: '🎒',
-          line1: 'BAGAGLIO',
+          icon: '⚖️',
+          line1: 'FRANCHIGIA',
           line2: 'MAX 2 KG',
-          shortBadge: '🎒 Max 2 Kg',
+          shortBadge: '⚖️ Franchigia 2 Kg',
           bgColor: '#7D0B45',
           textColor: '#FFFFFF',
           isGoldJackpot: false
         },
         {
           index: 6,
-          icon: '💺',
-          line1: 'POSTO',
-          line2: 'VICINO WC',
-          shortBadge: '💺 Posto WC',
+          icon: '💸',
+          line1: 'BUDGET',
+          line2: 'RIDOTTO',
+          shortBadge: '💸 Budget Ridotto',
           bgColor: '#334155',
           textColor: '#E2E8F0',
           isGoldJackpot: false
@@ -1570,12 +1742,14 @@
           wheelCtx.font = `${iconFontSize}px "Plus Jakarta Sans", sans-serif`;
           wheelCtx.fillText(seg.icon, wheelRadius - 12, 0);
 
-          // Testo su due righe compatte verso l'interno
+          // Testo su due righe compatte verso l'interno (con adattamento larghezza per parole lunghe es. FRANCHIGIA)
           wheelCtx.fillStyle = seg.textColor;
-          wheelCtx.font = `${seg.isGoldJackpot ? '900' : '800'} ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+          const segFontSize = seg.line1.length >= 9 ? (isCompact ? 9.5 : 11) : fontSize;
+          wheelCtx.font = `${seg.isGoldJackpot ? '900' : '800'} ${segFontSize}px "Plus Jakarta Sans", sans-serif`;
           const textRightX = wheelRadius - (isCompact ? 33 : 38);
-          wheelCtx.fillText(seg.line1, textRightX, -6.5);
-          wheelCtx.fillText(seg.line2, textRightX, 7);
+          const maxTextWidth = wheelRadius - (isCompact ? 72 : 84);
+          wheelCtx.fillText(seg.line1, textRightX, -6.5, maxTextWidth);
+          wheelCtx.fillText(seg.line2, textRightX, 7, maxTextWidth);
 
           wheelCtx.restore();
         }
@@ -1762,7 +1936,7 @@
 
           outcomeCard.innerHTML = `
             <div class="inline-block px-3.5 py-1 rounded-md border-2 border-red-400 text-red-300 font-mono text-xs font-extrabold uppercase tracking-[0.2em] mb-3 -rotate-2">
-              VIAGGIO REVOCATO
+              REGALO REVOCATO
             </div>
             <div class="text-5xl mb-2">😱</div>
             <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-red-200 mb-3">
@@ -1794,7 +1968,7 @@
                 SCHERZAVO DOC!
               </h3>
               <p class="text-sm text-white/90 leading-relaxed mb-6">
-                Ma figurati se parto senza la festeggiata! Il tuo biglietto è intoccabile e per lo spavento ti rimborso pure il tiro: torni subito a <strong>2 lanci rimasti</strong>!
+                Ma figurati se ti tolgo il regalo proprio oggi! La tua sorpresa è intoccabile e per lo spavento ti rimborso pure il tiro: torni subito a <strong>2 lanci rimasti</strong>!
               </p>
               <button id="outcome-continue-btn"
                       type="button"
@@ -1811,22 +1985,22 @@
           return;
         }
 
-        // LANCIO 3 (2 -> 1, atterra su 🎒 BAGAGLIO MAX 2 KG)
+        // LANCIO 3 (2 -> 1, atterra su ⚖️ FRANCHIGIA MAX 2 KG — zero menzioni sul bagaglio!)
         if (stepNumber === 3) {
           addUnlockedEventBadge(segment.shortBadge);
 
           outcomeCard.innerHTML = `
             <div class="w-16 h-16 mx-auto rounded-2xl bg-qatar/10 border border-qatar/20 flex items-center justify-center text-4xl mb-3">
-              🎒
+              ⚖️
             </div>
             <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold uppercase tracking-widest mb-2">
-              Restrizione Bagaglio Estivo
+              Clausola Peso Massimo
             </span>
             <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-gradNavy mb-2.5">
-              🎒 BAGAGLIO MAX 2.0 KG!
+              ⚖️ FRANCHIGIA MAX 2.0 KG!
             </h3>
             <p class="text-sm text-gradNavy/85 leading-relaxed mb-6">
-              Attenzione: franchigia bagaglio limitata a <strong>2,0 kg totali</strong> per tutta la vacanza (scarpe, costumi e piastra per capelli inclusi)!
+              Attenzione: per la tua sorpresa è stata appena attivata una severissima <strong>franchigia massima di 2,0 kg totali</strong>... non un grammo di più!
             </p>
             <button id="outcome-continue-btn"
                     type="button"
@@ -1864,7 +2038,7 @@
             <button id="go-to-secret-cards-btn"
                     type="button"
                     class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gradGold via-amber-300 to-gradGold hover:brightness-105 active:scale-95 text-gradNavy font-extrabold text-base shadow-xl transition-all cursor-pointer">
-              Vai alle 4 Carte Segrete! 🃏✈️
+              Vai alle 4 Carte Segrete! 🃏✨
             </button>
           `;
 
@@ -1888,9 +2062,9 @@
 
         const freePlayDetails = {
           0: {
-            emoji: '🌴',
-            title: '🌴 META SEGRETA TROPICALE!',
-            body: 'Palme, oceano caldo e passaporto alla mano! Le destinazioni vere ti aspettano dietro le 4 Carte Segrete.'
+            emoji: '🎁',
+            title: '🎁 PREMIO SEGRETO!',
+            body: 'La vera sorpresa ti aspetta dietro le 4 Carte Segrete: torna alle carte per scoprire e confermare la tua scelta!'
           },
           1: {
             emoji: '🎰',
@@ -1898,9 +2072,9 @@
             body: 'Sei già in modalità divertimento con lanci illimitati: puoi far girare la ruota quante volte vuoi!'
           },
           2: {
-            emoji: '🏝️',
-            title: '🏝️ ISOLA MISTERIOSA ???',
-            body: 'Acque cristalline e tramonti sull\'oceano... quale delle 4 carte segrete sarà la tua preferita?'
+            emoji: '📦',
+            title: '📦 SCATOLA MISTERIOSA ???',
+            body: 'Quattro opzioni segrete e un enigma finale... quale delle 4 carte sceglierai?'
           },
           3: {
             emoji: '😱',
@@ -1908,24 +2082,24 @@
             body: 'Ormai hai vinto lo spicchio d\'oro "Scegli Tu!": questo spicchio maledetto non può più farti nulla!'
           },
           4: {
-            emoji: '✈️',
-            title: '✈️ VOLO AL BUIO!',
-            body: 'Presentarsi in aeroporto senza sapere dove si atterra? Per fortuna hai sbloccato le 4 Carte Segrete per decidere tu!'
+            emoji: '🎲',
+            title: '🎲 REGALO AL BUIO!',
+            body: 'Niente scelte alla cieca: hai sbloccato le 4 Carte Segrete proprio per decidere tu!'
           },
           5: {
-            emoji: '🎒',
-            title: '🎒 ANCORA MAX 2 KG?!',
-            body: 'Clausola già annullata dal decreto di laurea: valigia grande in stiva garantita!'
+            emoji: '⚖️',
+            title: '⚖️ ANCORA FRANCHIGIA 2 KG?!',
+            body: 'Tranquilla Dottoressa: clausola già annullata dal decreto ufficiale di laurea!'
           },
           6: {
-            emoji: '💺',
-            title: '💺 FILA 44: POSTO VICINO AL WC!',
-            body: 'Sedile bloccato accanto alla toilette per tutto il volo intercontinentale... meno male che sulla tua carta d\'imbarco il posto è "Accanto a me (Grazie)"!'
+            emoji: '💸',
+            title: '💸 BUDGET RIDOTTO?!',
+            body: 'Pericolo scampato! Per la Dottoressa ' + NOME_LAUREATA + ' il regalo resta al 100%!'
           },
           7: {
             emoji: '👑',
             title: '👑 ANCORA SCEGLI TU!',
-            body: 'Anche in modalità 100% casuale la ruota conferma: la meta la sceglie la Dottoressa ' + NOME_LAUREATA + '!'
+            body: 'Anche in modalità 100% casuale la ruota conferma: l\'ultima parola spetta alla Dottoressa ' + NOME_LAUREATA + '!'
           }
         };
 
@@ -2176,7 +2350,7 @@
                 </div>
                 <button type="button"
                         class="js-choose-dest-btn w-full py-2.5 px-3 rounded-xl bg-qatar hover:bg-qatarDark active:scale-95 text-white font-extrabold text-[11px] sm:text-xs shadow-md transition-all cursor-pointer">
-                  Scelgo ${dest.name}! ✈️
+                  Confermo ${dest.name}! ✈️
                 </button>
               </div>
             </div>
@@ -2185,12 +2359,12 @@
           const chooseBtn = backContainer.querySelector('.js-choose-dest-btn');
           chooseBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            selectDestination(dest);
+            confirmDestinationAndOpenTicket(dest);
           });
         }
       }
 
-      // Aggiorna lo stato visivo dei pulsanti "Scelgo [Meta]" e il glow sulla carta scelta
+      // Aggiorna lo stato visivo dei pulsanti "Confermo [Meta]" e il glow sulla carta confermata
       function updateSecretCardsSelectionUI() {
         const allWrappers = secretCardsGrid.querySelectorAll('.flip-card');
         allWrappers.forEach((wrapper) => {
@@ -2209,34 +2383,72 @@
             innerEl.classList.add('chosen-card-glow');
             chosenBadge.classList.remove('hidden');
             selectBtn.className =
-              'js-choose-dest-btn w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] sm:text-xs shadow-md transition-all cursor-pointer';
-            selectBtn.textContent = '✅ Meta Confermata!';
+              'js-choose-dest-btn w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-[11px] sm:text-xs shadow-md transition-all cursor-pointer';
+            selectBtn.textContent = '🎫 Meta Confermata! (Vedi Biglietto)';
           } else {
             innerEl.classList.remove('chosen-card-glow');
             chosenBadge.classList.add('hidden');
             selectBtn.className =
               'js-choose-dest-btn w-full py-2.5 px-3 rounded-xl bg-qatar hover:bg-qatarDark active:scale-95 text-white font-extrabold text-[11px] sm:text-xs shadow-md transition-all cursor-pointer';
-            selectBtn.textContent = `Scelgo ${destObj.name}! ✈️`;
+            selectBtn.textContent = chosenDestinationId
+              ? `Cambia con ${destObj.name}! ✈️`
+              : `Confermo ${destObj.name}! ✈️`;
           }
         });
       }
 
-      function selectDestination(dest) {
+      // Aggiorna i dettagli della destinazione vinta nell'ultima scheda di congratulazioni finali
+      function populateFinalCongratsCard(dest) {
+        if (!dest) return;
+        if (finalDestHeroBox) finalDestHeroBox.style.background = dest.gradientFallback;
+        if (finalDestImg) {
+          finalDestImg.onerror = function () {
+            this.onerror = null;
+            this.src = dest.fallbackPlaceholder;
+          };
+          finalDestImg.src = dest.imageUrl;
+          finalDestImg.alt = dest.name;
+        }
+        if (finalDestCode) finalDestCode.textContent = dest.airportCode;
+        if (finalDestTagline) finalDestTagline.textContent = dest.tagline;
+        if (finalDestHeadline) {
+          finalDestHeadline.textContent = `Quest'estate si vola ${dest.prepositionPhrase}!`;
+        }
+      }
+
+      // Chiamata SOLO quando la festeggiata conferma la sua scelta finale -> SBLOCCA E APRE IL BIGLIETTO!
+      function confirmDestinationAndOpenTicket(dest) {
         if (!dest || dest.isExcludedDecoy) return;
         chosenDestinationId = dest.id;
-        updateSecretCardsSelectionUI();
-        launchCelebrationFireworks();
+        hasUnlockedBoardingPass = true;
+        hasOpenedFinalCongrats = false;
 
-        // Aggiorna dinamicamente la Carta d'Imbarco Ponticino Express (con null-check sicuro)
+        updateSecretCardsSelectionUI();
+        renderEnigmaStatusBanner();
+
+        // Aggiorna dinamicamente sia la Carta d'Imbarco sia l'ultima scheda di congratulazioni finali
         if (bpToCode) bpToCode.textContent = dest.airportCode;
         if (bpToLabel) bpToLabel.textContent = dest.name;
+        populateFinalCongratsCard(dest);
+
+        // Rende ora visibili i pulsanti "Vedi Biglietto" nelle topbar e il banner inferiore
+        if (viewBoardingFromCardsBtn) viewBoardingFromCardsBtn.classList.remove('hidden');
+        if (viewBoardingFromWheelBtn) viewBoardingFromWheelBtn.classList.remove('hidden');
 
         cardsHelperText.innerHTML =
-          `🎉 <strong>Destinazione confermata: quest'estate si vola ${dest.prepositionPhrase}!</strong> Se sei curiosa, gira pure anche le altre carte rimaste coperte!`;
+          `🎉 <strong>Destinazione confermata: quest'estate si vola ${dest.prepositionPhrase}!</strong> Ecco il tuo biglietto ufficiale!`;
 
         chosenBannerHeadline.textContent =
           `Preparati Dott.ssa ${NOME_LAUREATA}: si vola ${dest.prepositionPhrase} (${dest.airportCode})!`;
         confirmationBanner.classList.remove('hidden');
+
+        // Chiude la griglia delle carte e apre in trionfo il pop-up finale del Biglietto!
+        closeModal(modalSecretCards);
+        setTimeout(() => {
+          openModal(modalBoarding);
+          launchCelebrationFireworks();
+          setTimeout(launchCelebrationFireworks, 350);
+        }, 220);
       }
 
       // Aggiorna il pannello superiore #enigma-status-box in base alla fase dell'enigma
@@ -2263,7 +2475,7 @@
               <span>🎩 Hai bloccato la Carta ${initialPickedIndex + 1}...</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 leading-relaxed">
-              Il Banco ha estratto la <strong>Carta ${madagascarIndex + 1}</strong> per svelare ed escludere una meta misteriosa prima della tua scelta finale!
+              Il Banco ha estratto la <strong>Carta ${madagascarIndex + 1}</strong> per svelare ed escludere una carta misteriosa prima della tua scelta finale!
             </p>
           `;
           return;
@@ -2317,6 +2529,7 @@
         if (enigmaPhase === 'FINAL_CHOICE_REVEALED') {
           const didSwitch = finalPickedIndex !== initialPickedIndex;
           const finalDest = cardSlotAssignments[finalPickedIndex];
+          const confirmedDest = realDestinations.find((d) => d.id === chosenDestinationId);
           const unflippedRealIndices = [0, 1, 2, 3].filter((idx) => {
             const w = secretCardsGrid.querySelector(`[data-card-index="${idx}"]`);
             return w && !w.classList.contains('flipped');
@@ -2332,18 +2545,47 @@
             </div>
             <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
               Dietro la tua carta c'era <strong>${finalDest.name}</strong>!
-              ${unflippedRealIndices.length > 0
-                ? 'Se sei curiosa, puoi girare anche le altre carte rimaste coperte e scegliere comunque la meta che preferisci!'
-                : 'Tutte le 4 carte sono state svelate: puoi confermare o cambiare liberamente la tua meta preferita qui sotto!'}
+              ${!confirmedDest
+                ? (unflippedRealIndices.length > 0
+                    ? 'Premi <strong>"Confermo ' + finalDest.name + '!"</strong> per sbloccare il tuo regalo finale, oppure sbircia prima anche le altre carte coperte!'
+                    : 'Tutte le 4 carte sono svelate: premi <strong>"Confermo..."</strong> sulla destinazione che preferisci per sbloccare il regalo finale!')
+                : `Hai confermato <strong>${confirmedDest.name}</strong>! Puoi riaprire il tuo biglietto o cambiare meta tra le 3 destinazioni disponibili.`}
             </p>
-            ${unflippedRealIndices.length > 0 ? `
-              <button id="reveal-remaining-cards-btn"
-                      type="button"
-                      class="mt-3 inline-flex items-center gap-1.5 py-2 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-gradGoldSoft font-bold text-xs transition-all cursor-pointer">
-                <span>👀 Gira anche le altre ${unflippedRealIndices.length} carte coperte</span>
-              </button>
-            ` : ''}
+            <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+              ${!confirmedDest ? `
+                <button id="quick-confirm-picked-dest-btn"
+                        type="button"
+                        class="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-xl bg-gradGold hover:bg-gradGoldSoft active:scale-95 text-gradNavy font-extrabold text-xs sm:text-sm shadow-md transition-all cursor-pointer">
+                  <span>✅ Confermo ${finalDest.name}! ✈️</span>
+                </button>
+              ` : `
+                <button id="quick-reopen-ticket-btn"
+                        type="button"
+                        class="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-xl bg-gradGold hover:bg-gradGoldSoft active:scale-95 text-gradNavy font-extrabold text-xs sm:text-sm shadow-md transition-all cursor-pointer">
+                  <span>🎫 Apri il tuo Biglietto (${confirmedDest.name})</span>
+                </button>
+              `}
+              ${unflippedRealIndices.length > 0 ? `
+                <button id="reveal-remaining-cards-btn"
+                        type="button"
+                        class="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-gradGoldSoft font-bold text-xs transition-all cursor-pointer">
+                  <span>👀 Sbircia le altre ${unflippedRealIndices.length} carte coperte</span>
+                </button>
+              ` : ''}
+            </div>
           `;
+
+          const quickConfirmBtn = document.getElementById('quick-confirm-picked-dest-btn');
+          if (quickConfirmBtn) {
+            quickConfirmBtn.addEventListener('click', () => {
+              confirmDestinationAndOpenTicket(finalDest);
+            });
+          }
+
+          const quickReopenTicketBtn = document.getElementById('quick-reopen-ticket-btn');
+          if (quickReopenTicketBtn) {
+            quickReopenTicketBtn.addEventListener('click', openBoardingFromCards);
+          }
 
           const revealAllBtn = document.getElementById('reveal-remaining-cards-btn');
           if (revealAllBtn) {
@@ -2380,7 +2622,7 @@
           innerEl.classList.remove('locked-first-pick', 'switch-candidate-glow');
 
           if (enigmaPhase === 'AWAITING_FIRST_PICK') {
-            topRightBadge.textContent = `Gate 0${cardNumber}`;
+            topRightBadge.textContent = `Box 0${cardNumber}`;
             topRightBadge.className = 'js-front-top-badge text-gradGoldSoft/80 shrink-0';
             centerSymbol.textContent = '?';
             bottomCta.textContent = 'Tocca per scegliere ✨';
@@ -2401,12 +2643,12 @@
             } else if (idx === madagascarIndex) {
               topRightBadge.textContent = '🎩 ESTRATTA';
               topRightBadge.className = 'js-front-top-badge px-2 py-0.5 rounded-full bg-amber-400 text-gradNavy font-extrabold shrink-0';
-              centerSymbol.textContent = '🌴';
+              centerSymbol.textContent = '🎩';
               bottomCta.textContent = 'Estratta dal Banco...';
               bottomCta.className =
                 'js-front-bottom-cta w-full py-2 px-2.5 rounded-xl bg-amber-400/20 border border-amber-300/50 text-amber-200 text-center text-[11px] sm:text-xs font-bold tracking-wide';
             } else {
-              topRightBadge.textContent = `Gate 0${cardNumber}`;
+              topRightBadge.textContent = `Box 0${cardNumber}`;
               topRightBadge.className = 'js-front-top-badge text-gradGoldSoft/80 shrink-0';
               centerSymbol.textContent = '?';
               bottomCta.textContent = 'In attesa del Banco...';
@@ -2438,7 +2680,7 @@
           }
 
           if (enigmaPhase === 'FINAL_CHOICE_REVEALED') {
-            topRightBadge.textContent = `Gate 0${cardNumber}`;
+            topRightBadge.textContent = `Box 0${cardNumber}`;
             topRightBadge.className = 'js-front-top-badge text-gradGoldSoft/80 shrink-0';
             centerSymbol.textContent = '👀';
             bottomCta.textContent = '👀 Tocca per sbirciare ✨';
@@ -2553,7 +2795,7 @@
         }, 240);
       }
 
-      // Fase 2 -> Fase 3: Elisabetta decide se tenere la sua carta o cambiare con una delle 2 carte coperte rimanenti
+      // Fase 2 -> Fase 3: Elisabetta decide se tenere la sua carta o cambiare -> gira la carta in 3D, attendendo la sua CONFERMA per mostrare il biglietto!
       function commitFinalCardChoice(chosenIdx) {
         if (enigmaPhase !== 'AWAITING_SWITCH_DECISION') return;
         if (chosenIdx === madagascarIndex) return;
@@ -2565,15 +2807,18 @@
         const finalWrapper = secretCardsGrid.querySelector(`[data-card-index="${chosenIdx}"]`);
         if (finalWrapper && !finalWrapper.classList.contains('flipped')) {
           finalWrapper.classList.add('flipped');
+          const rect = finalWrapper.getBoundingClientRect();
+          launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 70);
         }
 
-        const chosenDest = cardSlotAssignments[chosenIdx];
-        selectDestination(chosenDest);
+        updateSecretCardsSelectionUI();
         renderEnigmaStatusBanner();
 
-        setTimeout(() => {
-          confirmationBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 420);
+        if (finalWrapper) {
+          setTimeout(() => {
+            finalWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 320);
+        }
       }
 
       function renderSecretCards() {
@@ -2592,11 +2837,11 @@
           cardWrapper.innerHTML = `
             <div class="flip-card-inner rounded-2xl shadow-2xl">
 
-              <!-- DORSO COPERTO ELEGANTE STILE PONTICINO EXPRESS -->
+              <!-- DORSO COPERTO MISTERIOSO (ZERO SPOILER SUL VIAGGIO FINCHÉ NON SI GIRA!) -->
               <div class="flip-card-front bg-gradient-to-br from-qatar via-qatarDark to-gradNavy p-3.5 sm:p-5 flex flex-col items-center justify-between border-2 border-gradGold/70 text-white">
                 <div class="w-full flex items-center justify-between text-[9px] sm:text-[10px] uppercase tracking-[0.15em] font-bold gap-1">
-                  <span class="text-gradGoldSoft/80 truncate">Ponticino Express</span>
-                  <span class="js-front-top-badge text-gradGoldSoft/80 shrink-0">Gate 0${cardNumber}</span>
+                  <span class="text-gradGoldSoft/80 truncate">Enigma di Laurea</span>
+                  <span class="js-front-top-badge text-gradGoldSoft/80 shrink-0">Box 0${cardNumber}</span>
                 </div>
 
                 <div class="relative flex flex-col items-center my-auto">
@@ -2604,7 +2849,7 @@
                     <span class="js-front-center-symbol font-serif text-3xl sm:text-5xl font-extrabold text-gradGold drop-shadow">?</span>
                   </div>
                   <div class="inline-flex items-center gap-1 text-gradGoldSoft text-xs sm:text-sm font-semibold text-center">
-                    <span>✈️</span>
+                    <span>✨</span>
                     <span class="font-serif text-base sm:text-xl font-bold text-white">Carta ${cardNumber}</span>
                   </div>
                 </div>
